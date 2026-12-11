@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNI — Салон красоты и массажа в Екатеринбурге | ул. Фурманова, 124</title>
+  <meta name="description" content="Салон красоты и массажа UNI на ул. Фурманова, 124 в Екатеринбурге. Рейтинг 5.0 на 2ГИС (494 отзыва). Стрижки и окрашивание Davines, маникюр, SMART и Golden Trace педикюр, массаж, косметология, брови, ресницы, сервис в 4 руки. Онлайн-запись." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --bg-soft: #F3EEE8;
+      --surface: #FFFFFF;
+      --ink: #1D1916;
+      --ink-secondary: #5E554E;
+      --ink-muted: #8C8279;
+      --border: #E7DFD6;
+      --border-strong: #D5C8BA;
+      --accent: #8B654E;
+      --accent-hover: #714F3B;
+      --accent-soft: #F4ECE6;
+      --dark-surface: #201C19;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --shadow-sm: 0 2px 12px rgba(29, 25, 22, 0.04);
+      --shadow-md: 0 12px 32px rgba(29, 25, 22, 0.06);
+      --container: 1200px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 15px;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 248, 245, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      line-height: 1;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      display: none;
+    }
+
+    @media (min-width: 960px) {
+      .brand-sub { display: inline; }
+    }
+
+    .nav {
+      display: none;
+      align-items: center;
+      gap: 28px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .nav a:hover {
+      color: var(--ink);
+    }
+
+    @media (min-width: 860px) {
+      .nav { display: flex; }
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .phone-link {
+      display: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .phone-link:hover {
+      color: var(--accent);
+    }
+
+    @media (min-width: 1080px) {
+      .phone-link { display: inline-flex; align-items: center; gap: 6px; }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--dark-surface);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-accent:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--ink);
+      background-color: var(--surface);
+    }
+
+    .btn-sm {
+      padding: 8px 16px;
+      font-size: 13px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 64px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .hero {
+        padding: 76px 0 84px;
+      }
+      .hero-grid {
+        grid-template-columns: 1.35fr 0.85fr;
+        gap: 48px;
+        align-items: center;
+      }
+    }
+
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .rating-star {
+      color: #C48B3B;
+      font-size: 14px;
+    }
+
+    .rating-pill span.muted {
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 6vw, 68px);
+      line-height: 1.03;
+      margin-bottom: 22px;
+      font-weight: 500;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-lead {
+      font-size: 16px;
+      color: var(--ink-secondary);
+      max-width: 560px;
+      margin: 0 0 32px;
+      line-height: 1.65;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .hero-meta-item strong {
+      display: block;
+      font-size: 15px;
+      color: var(--ink);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    /* Editorial Summary Card */
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-card-eyebrow {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero-card-title {
+      font-size: 28px;
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .direction-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .direction-tag {
+      padding: 7px 13px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      transition: all 0.18s ease;
+    }
+
+    .direction-tag:hover {
+      border-color: var(--accent);
+      color: var(--ink);
+      background: var(--accent-soft);
+    }
+
+    .hero-card-foot {
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    .hero-card-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-card-row strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Section Commons */
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-soft {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(32px, 4.2vw, 46px);
+      line-height: 1.08;
+    }
+
+    .section-desc {
+      max-width: 460px;
+      color: var(--ink-secondary);
+      font-size: 14.5px;
+      margin: 0;
+    }
+
+    /* Winter Specials */
+    .winter-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 680px) {
+      .winter-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .winter-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .special-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .special-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .special-badge {
+      display: inline-block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .special-card h3 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .special-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    .special-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price-tag {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Catalog / Price List */
+    .catalog-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 320px;
+      max-width: 520px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 13px 40px 13px 44px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 14.5px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(139, 101, 78, 0.12);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg-soft);
+      color: var(--ink-secondary);
+      font-size: 15px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .search-clear.visible {
+      display: flex;
+    }
+
+    .catalog-counter {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .catalog-counter strong {
+      color: var(--ink);
+    }
+
+    /* Category Tabs */
+    .cat-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .cat-tab {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: all 0.18s ease;
+    }
+
+    .cat-tab:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .cat-tab.active {
+      background: var(--dark-surface);
+      border-color: var(--dark-surface);
+      color: #FFFFFF;
+    }
+
+    .cat-tab .cnt {
+      font-size: 11.5px;
+      opacity: 0.72;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Subgroup Pills */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 14px 16px;
+      background: var(--bg-soft);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      align-items: center;
+    }
+
+    .sub-tabs-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .sub-tab {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.16s ease;
+    }
+
+    .sub-tab:hover {
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .sub-tab.active {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Service List */
+    .service-list {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .service-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.15s ease;
+    }
+
+    .service-row:last-child {
+      border-bottom: none;
+    }
+
+    .service-row:hover {
+      background-color: #FCFBF9;
+    }
+
+    @media (min-width: 720px) {
+      .service-row {
+        grid-template-columns: 1fr auto;
+        align-items: start;
+        gap: 24px;
+      }
+    }
+
+    .service-meta-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .service-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    .service-desc-wrap {
+      margin-top: 6px;
+    }
+
+    .service-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+      max-width: 720px;
+    }
+
+    .service-desc.clamped {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .desc-toggle {
+      margin-top: 5px;
+      padding: 0;
+      border: none;
+      background: none;
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .service-right {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    @media (min-width: 720px) {
+      .service-right {
+        justify-content: flex-end;
+        min-width: 240px;
+      }
+    }
+
+    .service-price {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .service-price.on-request {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .empty-state {
+      padding: 48px 24px;
+      text-align: center;
+      color: var(--ink-secondary);
+    }
+
+    /* Split Services / 4 Hands */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .split-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .split-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .split-card h3 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .split-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    /* Brands Strip */
+    .brands-strip {
+      padding: 44px 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .brands-label {
+      text-align: center;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--ink-muted);
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .brands-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 18px 34px;
+    }
+
+    .brand-item {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--ink-secondary);
+    }
+
+    /* Contacts */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 860px) {
+      .contacts-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .contact-dark {
+      background: var(--dark-surface);
+      border-color: var(--dark-surface);
+      color: #F5F0EB;
+    }
+
+    .contact-dark h3, .contact-dark .serif {
+      color: #FFFFFF;
+    }
+
+    .contact-dark p {
+      color: #C7BEB5;
+    }
+
+    .contact-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .contact-row-label {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .contact-row-val {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .contact-row-val a:hover {
+      color: var(--accent);
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 32px 0 96px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    @media (min-width: 768px) {
+      .footer { padding-bottom: 36px; }
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Mobile sticky bar */
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: rgba(250, 248, 245, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .mobile-bar .btn-primary {
+      flex: 1;
+      padding: 12px 16px;
+    }
+
+    .mobile-bar .btn-outline {
+      padding: 12px 14px;
+    }
+
+    @media (min-width: 768px) {
+      .mobile-bar { display: none; }
+    }
+
+    @media (max-width: 520px) {
+      .container { padding: 0 16px; }
+      .hero-card, .contact-card { padding: 22px; }
+      .service-row { padding: 16px; }
+      .header-inner { height: 66px; }
+      .brand-logo { font-size: 27px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-logo">UNI</span>
+        <span class="brand-sub">Екатеринбург · Фурманова, 124</span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#winter">Зима в UNI</a>
+        <a href="#catalog">Услуги и прайс</a>
+        <a href="#split">Сервис в 4 руки</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="header-actions">
+        <a href="tel:+79221811825" class="phone-link">+7 (922) 181-18-25</a>
+        <a href="https://n1301894.yclients.ru/company/398150/personal/menu?o=" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Записаться</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <a href="https://2gis.com/firm/70000001032478118" target="_blank" rel="noopener noreferrer" class="rating-pill">
+            <span class="rating-star">★</span>
+            <span>5.0 на 2ГИС</span>
+            <span class="muted">· 494 отзыва гостей</span>
+          </a>
+          <h1>Салон красоты и массажа <em>UNI</em></h1>
+          <p class="hero-lead">
+            Полный спектр бьюти-услуг и телесного восстановления в одном пространстве на улице Фурманова, 124.
+            Работаем на оригинальных составах Davines, Nashi Argan, Hadat, InLei и Golden Trace — с честным прайсом и мгновенной онлайн-записью.
+          </p>
+          <div class="hero-cta">
+            <a href="https://n1301894.yclients.ru/company/398150/personal/menu?o=" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Записаться онлайн
+            </a>
+            <a href="#catalog" class="btn btn-outline">
+              Смотреть прайс (260 услуг)
+            </a>
+          </div>
+          <div class="hero-meta">
+            <div class="hero-meta-item">
+              <strong>ул. Фурманова, 124</strong>
+              Екатеринбург
+            </div>
+            <div class="hero-meta-item">
+              <strong>Сервис в 4 руки</strong>
+              Маникюр + педикюр, ресницы, образы
+            </div>
+            <div class="hero-meta-item">
+              <strong>Бесплатная консультация</strong>
+              У стилиста и косметолога перед записью
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Быстрый переход по направлениям">
+          <div class="hero-card-eyebrow">Направления салона</div>
+          <h2 class="hero-card-title serif">Выберите процедуру и запишитесь за 30 секунд</h2>
+          <div class="direction-tags" id="quickDirections"></div>
+          <div class="hero-card-foot">
+            <div class="hero-card-row">
+              <span>Тест-драйв массажиста (20 мин)</span>
+              <strong>1 000 ₽</strong>
+            </div>
+            <div class="hero-card-row">
+              <span>Консультация стилиста / косметолога</span>
+              <strong>Бесплатно</strong>
+            </div>
+            <div class="hero-card-row">
+              <span>Онлайн-запись 24/7</span>
+              <a href="https://n1301894.yclients.ru/company/398150/personal/menu?o=" target="_blank" rel="noopener noreferrer" style="color: var(--accent); font-weight: 600;">Выбрать время →</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Brands Strip -->
+    <section class="brands-strip" aria-label="Профессиональные бренды">
+      <div class="container">
+        <div class="brands-label">Работаем на профессиональных линиях ухода</div>
+        <div class="brands-list">
+          <span class="brand-item">DAVINES</span>
+          <span class="brand-item">NASHI ARGAN</span>
+          <span class="brand-item">HADAT</span>
+          <span class="brand-item">INSIGHT</span>
+          <span class="brand-item">INLEI</span>
+          <span class="brand-item">P.SHINE</span>
+          <span class="brand-item">IBX</span>
+          <span class="brand-item">GOLDEN TRACE</span>
+          <span class="brand-item">SKINDEX</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seasonal Specials -->
+    <section class="section" id="winter">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Специальные комплексы</div>
+            <h2 class="section-title">Зима в UNI</h2>
+          </div>
+          <p class="section-desc">
+            Готовые сезонные сеты для волос, тела, бровей и ресниц — выгоднее и быстрее, чем записываться на процедуры по отдельности.
+          </p>
+        </div>
+        <div class="winter-grid" id="winterGrid"></div>
+      </div>
+    </section>
+
+    <!-- Full Catalog (All 260 services) -->
+    <section class="section section-soft" id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Актуальный прайс-лист</div>
+            <h2 class="section-title">Все услуги и цены</h2>
+          </div>
+          <p class="section-desc">
+            Полный каталог салона с описанием процедур и грейдами мастеров. Воспользуйтесь поиском или выберите нужное направление.
+          </p>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="search-row">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="search"
+                id="serviceSearch"
+                class="search-input"
+                placeholder="Поиск по 260 услугам: AirTouch, Davines, массаж, SMART..."
+                autocomplete="off"
+              />
+              <button type="button" id="searchClear" class="search-clear" aria-label="Очистить поиск">×</button>
+            </div>
+            <div class="catalog-counter" id="catalogCounter"></div>
+          </div>
+
+          <div class="cat-tabs" id="catTabs" role="tablist" aria-label="Категории услуг"></div>
+          <div class="sub-tabs" id="subTabs" style="display: none;"></div>
+        </div>
+
+        <div class="service-list" id="serviceList"></div>
+      </div>
+    </section>
+
+    <!-- Split Services & Extra Formats -->
+    <section class="section" id="split">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Экономия времени</div>
+            <h2 class="section-title">Сервис в 4 руки и особые форматы</h2>
+          </div>
+          <p class="section-desc">
+            Совмещаем процедуры в один визит, выходим к 8:00 к важному событию, работаем на выезд и ведём лист ожидания на нужную дату.
+          </p>
+        </div>
+        <div class="split-grid" id="splitGrid"></div>
+      </div>
+    </section>
+
+    <!-- Contacts -->
+    <section class="section section-soft" id="contacts">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Ждём вас в гости</div>
+            <h2 class="section-title">Контакты и запись</h2>
+          </div>
+        </div>
+        <div class="contacts-grid">
+          <div class="contact-card">
+            <div class="contact-rows">
+              <div>
+                <div class="contact-row-label">Адрес салона</div>
+                <div class="contact-row-val">г. Екатеринбург, улица Фурманова, 124</div>
+              </div>
+              <div>
+                <div class="contact-row-label">Телефон</div>
+                <div class="contact-row-val"><a href="tel:+79221811825">+7 (922) 181-18-25</a></div>
+              </div>
+              <div>
+                <div class="contact-row-label">Мессенджеры и отзывы</div>
+                <div class="contact-links">
+                  <a href="https://t.me/uni_salon" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Telegram @uni_salon</a>
+                  <a href="https://wa.me/79221811825" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">WhatsApp</a>
+                  <a href="https://2gis.com/firm/70000001032478118" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">2ГИС (5.0 ★)</a>
+                </div>
+              </div>
+            </div>
+            <div style="font-size: 13px; color: var(--ink-muted);">
+              E-mail: <a href="mailto:uni.beauty.ss@gmail.com" style="text-decoration: underline;">uni.beauty.ss@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="contact-card contact-dark">
+            <div>
+              <div class="eyebrow" style="color: #D7B8A2;">Онлайн-запись 24/7</div>
+              <h3 class="serif" style="font-size: 36px; line-height: 1.1; margin-bottom: 14px;">Выберите удобное время и мастера без звонков</h3>
+              <p style="margin: 0; font-size: 15px; line-height: 1.6;">
+                Свободные окошки обновляются в реальном времени. Если нужного времени нет — можно оставить заявку в листе ожидания, и администратор свяжется с вами.
+              </p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+              <a href="https://n1301894.yclients.ru/company/398150/personal/menu?o=" target="_blank" rel="noopener noreferrer" class="btn btn-accent">
+                Перейти к онлайн-записи
+              </a>
+              <a href="https://2gis.com/firm/70000001032478118" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="color: #FFFFFF; border-color: rgba(255,255,255,0.28);">
+                Построить маршрут в 2ГИС
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© UNI · Салон красоты и массажа · Екатеринбург, ул. Фурманова, 124</div>
+      <div>Цены актуальны по данным онлайн-записи YCLIENTS</div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Action Bar -->
+  <div class="mobile-bar">
+    <a href="tel:+79221811825" class="btn btn-outline btn-sm" aria-label="Позвонить">Позвонить</a>
+    <a href="https://n1301894.yclients.ru/company/398150/personal/menu?o=" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Записаться онлайн</a>
+  </div>
+
+  <script>
+    const SALON_CONFIG = {
+      bookingUrl: "https://n1301894.yclients.ru/company/398150/personal/menu?o=",
+      phone: "+7 (922) 181-18-25",
+      telegram: "https://t.me/uni_salon",
+      whatsapp: "https://wa.me/79221811825"
+    };
+
+    const CATALOG = [{"id": "winter", "name": "Зима в UNI", "subgroups": [{"id": "all", "label": "Сезонные сеты", "items": [{"title": "Премиум-ритуал по уходу за волосами", "desc": "В пакете: - стрижка; - пилинг кожи головы; - уход, индивидуально подобранный стилистом для Ваших волос", "price": "7 210 ₽"}, {"title": "Антистрессовый комплекс: массаж лица, головы и тела (80 минут)", "desc": "", "price": "4 120 ₽"}, {"title": "Пилинг кожи головы + детокс-маска", "desc": "СЕТ: любой пилинг кожи головы + ДЕТОКС-маска", "price": "4 000 ₽"}, {"title": "Ламинирование бровей и ресниц", "desc": "В комплексе: долговременная укладка бровей и ламинирование ресниц;", "price": "5 280 ₽"}, {"title": "Суперкомбо: брови и ламинирование ресниц", "desc": "Акция действует у топового мастера Владе. Оформление бровей + ламинирование ресниц Преимущества комплекса: 1. Экономия времени: забудьте о ежедневном макияже бровей и туши для ресниц. 2. Естественная красота: акцент на природных данных без излишеств. 3. Долгосрочный эффект. 4. Ухаживающий эффект: питательные составы укрепляют волоски, делая их более здоровыми. 5. Комфорт: процедуры безопасны, безболезненны и подходят для чувствительной кожи. 6. Гармония образа: сбалансированный результат — брови и ресницы дополняют друг друга.", "price": "5 100 ₽"}]}]}, {"id": "hair", "name": "Стрижки и окрашивание", "subgroups": [{"id": "stylist", "label": "Стилист", "items": [{"title": "Роскошный максимум: стрижка+ уход/стилист", "desc": "В комплекс входит любая женская стрижка и уход для волос, кроме NASHI ARGAN и DAVINES OI", "price": "4 500 ₽"}, {"title": "Базовый минимум: ровный срез + уход/стилист", "desc": "В комплекс входит подравнивание кончиков и уход за волосами, кроме NASHI ARGAN и DAVINES OI", "price": "3 500 ₽"}, {"title": "Стрижка ЛАЙТ", "desc": "С мытьем и укладкой. Коррекция стрижки (до 3 недель)", "price": "2 600 ₽"}, {"title": "Стрижка ХАРД", "desc": "Изменение формы, длины и объема волос с учетом индивидуальных особенностей лица, типа волос и пожеланий клиента. Стрижка с мытьем и укладкой", "price": "3 200 ₽"}, {"title": "Создание идеальной челки", "desc": "Челка-шторка, прямой срез, оформление челки любой сложности.Без мытья", "price": "1 100 ₽"}, {"title": "Ровный срез / с мытьем", "desc": "Это услуга по освежению среза, при которой убирается от 1 до 5 см сухих или посеченных волос. Важные условия для этой цены: услуга подразумевает стрижку по одной прямой линии. Если требуется каскад, лесенка или оформление челки, это считается полноценной стрижкой.", "price": "2 300 ₽"}, {"title": "Ровный срез / без мытья", "desc": "Подравнивание кончиков без мытья. Это экспресс-услуга по освежению среза, при которой убирается от 1 до 5 см сухих или посеченных волос. Выполняется на сухие или слегка увлажненные пульверизатором волосы. Важные условия для этой цены: чистые волосы: вы приходите в салон с уже вымытыми и высушенными дома волосами. Ровный срез: услуга подразумевает стрижку по одной прямой линии. Если требуется каскад, лесенка или оформление челки, это считается полноценной стрижкой.", "price": "1 300 ₽"}, {"title": "Окрашивание корней DAVINES", "desc": "Услуга нанесения красителя на отросшую часть волос (до 2-3 см) для выравнивания цвета с основной длиной или маскировки седины стойким красителем DAVINES. *стоимость может увеличиться на 20% при повышенном расходе красителей из-за густоты волос.", "price": "5 500 ₽"}, {"title": "Тонирование DAVINES /короткие", "desc": "Длина волос до мочки уха. Тонирование волос — это бережное окрашивание безаммиачными составами, которые не проникают в структуру волоса, а обволакивают его снаружи. Оно позволяет нейтрализовать нежелательные оттенки (например, желтизну у блондинок), придать волосам блеск и восстановить насыщенность цвета после сложного окрашивания. *Стоимость может увеличиться на 20% при повышенном расходе красителей из-за густоты волос.", "price": "5 500 ₽"}, {"title": "Тонирование DAVINES / средняя длина", "desc": "Длина волос до лопаток. Тонирование волос — услуга бережного окрашивание безаммиачными составами, которые не проникают в структуру волоса, а обволакивают его снаружи. Она позволяет нейтрализовать нежелательные оттенки (например, желтизну у блондинок), придать волосам блеск и восстановить насыщенность цвета после сложного окрашивания. *Стоимость может увеличиться на 20 % при повышенном расходе красителей из-за густоты волос.", "price": "7 100 ₽"}, {"title": "Тонирование DAVINES /длинные", "desc": "Длина волос ниже лопаток. Тонирование волос — это бережное окрашивание безаммиачными составами, которые не проникают в структуру волоса, а обволакивают его снаружи. Она позволяет нейтрализовать нежелательные оттенки (например, желтизну у блондинок), придать волосам блеск и восстановить насыщенность цвета после сложного окрашивания. *Стоимость может увеличиться на 20 % при повышенном расходе красителей из-за густоты волос.", "price": "8 900 ₽"}, {"title": "Стойкое окрашивание DAVINES /короткие", "desc": "Длина волос до мочки уха. Окрашивание в один тон — классическая процедура нанесения красителя одного оттенка по всей длине волос. Она позволяет освежить натуральный цвет, закрасить седину или кардинально сменить образ (например, с русого на шоколадный). *стоимость может увеличиться на 20 % при повышенном расходе красителей из-за густоты волос.", "price": "6 200 ₽"}, {"title": "Стойкое окрашивание DAVINES / средняя длина", "desc": "Длина волос до лопаток Окрашивание в один тон — классическая процедура нанесения красителя одного оттенка по всей длине волос. Она позволяет освежить натуральный цвет, закрасить седину или кардинально сменить образ (например, с русого на шоколадный). *стоимость может увеличиться на 20% при повышенном расходе красителей из-за густоты волос.", "price": "8 900 ₽"}, {"title": "Стойкое окрашивание DAVINES /длинные", "desc": "Длина ниже лопаток *стоимость может увеличиться на 20% при повышенном расходе красителей из-за густоты и длины волос.", "price": "11 900 ₽"}, {"title": "Частичное осветление", "desc": "Техника окрашивания, при которой осветляются только отдельные участки или пряди (обычно 10–15 % от общего объема), а не вся масса волос. Это позволяет придать прическе глубину, объем и создать эффект «солнечных бликов» без радикальной смены цвета и с минимальным повреждением структуры волос. Окончательная стоимость зависит от длины волос и сложности окрашивания. **стоимость может увеличиться на 20% при повышенном расходе красителей из-за густоты и длины волос. **При записи на данную услугу рекомендуем предварительно записаться на бесплатную консультацию, чтобы мастер мог подобрать окрашивание и сориентировать по стоимости услуги.", "price": "7 500 – 13 500 ₽"}, {"title": "Сложное окрашивание", "desc": "Современные техники изменения цвета волос, которые подразумевают создание плавных переходов, бликов и многомерного объема. В отличие от окрашивания в один тон, здесь мастер работает с несколькими оттенками, фольгой, начесом и открытым воздухом. Основные техники: АИРТАЧ: выдувание прядей феном. Обеспечивает максимально плавный переход от корней, который можно не корректировать до 6–10 месяцев. ШАТУШ: техника с использованием начёса. Создаёт эффект «выгоревших на солнце» волос с мягкой растушёвкой. БАЛАЙЖ: «рисование» кистью по волосам. Создаёт естественные блики, имитируя игру света. Стоимость варьируется в зависимости от длины волос и сложности окрашивания. ХЕНДТАЧ: техника для максимально индивидуального рисунка на волосах. *Стоимость может увеличиться на 20 % при повышенном расходе красителей из-за густоты и длины волос. **При записи на данную услугу рекомендуем записаться на бесплатную консультацию, чтобы мастер мог подобрать окрашивание и сориентировать по стоимости услуги, или отправьте фото своих волос", "price": "8 500 – 15 999 ₽"}, {"title": "Окрашивание AirTouch", "desc": "Техника, которая обеспечивает максимально плавный переход от корней, который можно не корректировать в течение 6–10 месяцев. *Стоимость может возрасти на 20% если волосы очень длинные или густые", "price": "11 000 – 22 000 ₽"}, {"title": "Абсолютный блондин", "desc": "Обесцвечивание волос от корней до кончиков по всей длине", "price": "12 000 – 25 000 ₽"}, {"title": "Цветное окрашивание", "desc": "Техника изменения цвета волос с использованием ярких, неестественных пигментов (розовый, синий, фиолетовый и др.) Оно считается ключевым инструментом самовыражения, сочетая креативность с заботой о здоровье волос. 2500руб до 6000руб INSIGHT 3500руб до 7000руб Davines Окончательная стоимость зависит от длины и густоты волос, а также от участка окрашиваемой зоны. Используются прямые пигменты или стойкий безаммиачный краситель.", "price": "4 000 – 9 500 ₽"}, {"title": "Окрашивание корней INSIGHT", "desc": "Услуга нанесения красителя на отросшую часть волос (до 2-3 см) для выравнивания цвета с основной длиной или маскировки седины стойким красителем INSIGHT.", "price": "4 500 ₽"}, {"title": "Тонирование INSIGHT /короткие", "desc": "Длина волос до мочки уха. Тонирование волос — это бережное окрашивание безаммиачными составами, которые не проникают в структуру волоса, а обволакивают его снаружи. Оно позволяет нейтрализовать нежелательные оттенки (например, желтизну у блондинок), придать волосам блеск и восстановить насыщенность цвета после сложного окрашивания. *стоимость может увеличиться на 20% при повышенном расходе красителей из-за густоты волос.", "price": "4 500 ₽"}, {"title": "Тонирование INSIGHT /средняя длина", "desc": "Длина волос до лопаток. Тонирование волос — это бережное окрашивание безаммиачными составами, которые не проникают в структуру волоса, а обволакивают его снаружи. Оно позволяет нейтрализовать нежелательные оттенки (например, желтизну у блондинок), придать волосам блеск и восстановить насыщенность цвета после сложного окрашивания. *стоимость может увеличиться на 20% при повышенном расходе красителей из-за густоты волос.", "price": "6 000 ₽"}, {"title": "Тонирование INSIGHT /длинные волосы", "desc": "Длина волос ниже лопаток. Тонирование волос — услуга бережного окрашивания безаммиачными составами, которые не проникают в структуру волоса, а обволакивают его снаружи. Она позволяет нейтрализовать нежелательные оттенки (например, желтизну у блондинок), придать волосам блеск и восстановить насыщенность цвета после сложного окрашивания. *Стоимость может увеличиться на 20% при повышенном расходе красителей из-за густоты волос.", "price": "7 200 ₽"}, {"title": "Стойкое окрашивание INSIGHT /короткие", "desc": "Длина волос до мочки уха. Окрашивание в один тон — классическая процедура нанесения красителя одного оттенка по всей длине волос. Она позволяет освежить натуральный цвет, закрасить седину или кардинально сменить образ (например, с русого на шоколадный). *стоимость может возрасти на 20% при повышенном расходе красителей в связи с густотой волос.", "price": "5 400 ₽"}, {"title": "Стойкое окрашивание INSIGHT /средние", "desc": "Средние, до лопаток *стоимость может возрасти на 20% при повышенном расходе красителей в связи с густотой волос.", "price": "6 500 ₽"}, {"title": "Стойкое окрашивание INSIGHT /длинные", "desc": "Длинные, ниже лопаток *стоимость может возрасти на 20% при повышенном расходе красителей в связи с густотой и длиной волос.", "price": "8 750 ₽"}, {"title": "Биозавивка волос Insight /короткие", "desc": "Долговременная укладка волос, которая позволяет создать естественные локоны или кудри без использования агрессивных химических веществ. В отличие от классической химической завивки, при биозавивке используются более мягкие составы, которые меньше повреждают структуру волос.", "price": "4 500 – 6 000 ₽"}, {"title": "Биозавивка волос Insight / средние", "desc": "Долговременная укладка волос, которая позволяет создать естественные локоны или кудри без использования агрессивных химических веществ. В отличие от классической химической завивки, при биозавивке используются более мягкие составы, которые меньше повреждают структуру волос.", "price": "6 000 – 8 000 ₽"}, {"title": "Биозавивка волос Insight /длинные", "desc": "Долговременная укладка волос, которая позволяет создать естественные локоны или кудри без использования агрессивных химических веществ. В отличие от классической химической завивки, при биозавивке используются более мягкие составы, которые меньше повреждают структуру волос.", "price": "8 000 – 10 000 ₽"}]}, {"id": "lead_stylist", "label": "Ведущий стилист", "items": [{"title": "Роскошный максимум: стрижка + уход за волосами", "desc": "В комплекс входит любая женская стрижка и уход за волосами, кроме NASHI ARGAN и DAVINES OI", "price": "5 000 ₽"}, {"title": "Базовый минимум: ровный срез + уход за волосами", "desc": "В комплекс входит подравнивание кончиков и уход за волосами, кроме NASHI ARGAN и DAVINES OI", "price": "4 000 ₽"}, {"title": "Консультация со стилистом", "desc": "БЕСПЛАТНО. Вы с мастером сможете подобрать именно Вам подходящую стрижку или окрашивание, обсудить все нюансы и необходимый последующий уход за волосами.", "price": "Цена по запросу"}, {"title": "Стрижка ЛАЙТ", "desc": "С мытьем и укладкой. Коррекция стрижки (до 3 недель)", "price": "2 800 ₽"}, {"title": "Стрижка ХАРД", "desc": "Изменение формы, длины и объема волос с учетом индивидуальных особенностей лица, типа волос и пожеланий клиента.Стрижка выполняется с мытьем и укладкой", "price": "3 500 ₽"}, {"title": "Создание идеальной челки", "desc": "Челка-шторка, прямой срез, оформление челки любой сложности.Без мытья", "price": "1 300 ₽"}, {"title": "Ровный срез", "desc": "Подравнивание кончиков без мытья. Это экспресс-услуга по освежению среза, при которой убирается от 1 до 5 см сухих или посеченных волос. Выполняется на сухие или слегка увлажненные пульверизатором волосы. Важные условия для этой цены: чистые волосы: вы приходите в салон с уже вымытыми и высушенными дома волосами. Ровный срез: услуга подразумевает стрижку по одной прямой линии. Если требуется каскад, лесенка или оформление челки, это считается полноценной стрижкой.", "price": "1 500 ₽"}, {"title": "Ровный срез / с мытьем", "desc": "Это услуга по освежению среза, при которой убирается от 1 до 5 см сухих или посеченных волос. Важные условия для этой цены: услуга подразумевает стрижку по одной прямой линии. Если требуется каскад, лесенка или оформление челки, это считается полноценной стрижкой.", "price": "2 600 ₽"}, {"title": "Окрашивание корней DAVINES", "desc": "Услуга нанесения красителя на отросшую часть волос (до 2-3 см) для выравнивания цвета с основной длиной или маскировки седины стойким красителем DAVINES. В услугу входит уход и укладка волос феном. *стоимость может увеличиться на 20 % при повышенном расходе красителей из-за густоты волос.", "price": "6 000 ₽"}, {"title": "Тонирование DAVINES /короткие", "desc": "Волосы длиной до мочки уха. В услугу входит уход и укладка волос феном. Тонирование волос — это бережное окрашивание безаммиачными составами, которые не проникают в структуру волоса, а обволакивают его снаружи. Она позволяет нейтрализовать нежелательные оттенки (например, желтизну у блондинок), придать волосам блеск и восстановить насыщенность цвета после сложного окрашивания. *Стоимость может увеличиться на 20 % при повышенном расходе красителей из-за густоты волос.", "price": "5 900 ₽"}, {"title": "Тонирование DAVINES /средняя длина", "desc": "Длина до лопаток. В услугу входит уход и укладка волос феном. Тонирование волос — это бережное окрашивание без использования аммиака, при котором состав не проникает в структуру волоса, а обволакивает его снаружи. Оно позволяет нейтрализовать нежелательные оттенки (например, желтизну у блондинок), придать волосам блеск и восстановить насыщенность цвета после сложного окрашивания. *Стоимость может увеличиться на 20% при повышенном расходе красителей из-за густоты волос.", "price": "7 700 ₽"}, {"title": "Тонирование DAVINES /длинные", "desc": "Длина ниже лопаток. В услугу входит уход и укладка волос феном. Тонирование волос — это бережное окрашивание без использования аммиака, при котором состав не проникает в структуру волоса, а обволакивает его снаружи. Она позволяет нейтрализовать нежелательные оттенки (например, желтизну у блондинок), придать волосам блеск и восстановить насыщенность цвета после сложного окрашивания. *Стоимость может увеличиться на 20 % при повышенном расходе красителей из-за густоты волос.", "price": "9 500 ₽"}, {"title": "Стойкое окрашивание DAVINES / короткие волосы", "desc": "Длина волос до мочки уха. Окрашивание в один тон — классическая процедура нанесения красителя одного оттенка по всей длине волос. Она позволяет освежить натуральный цвет, закрасить седину или кардинально сменить образ (например, с русого на шоколадный). *Стоимость может увеличиться на 20 % при повышенном расходе красителей из-за густоты волос.", "price": "6 800 ₽"}, {"title": "Стойкое окрашивание DAVINES /среднее", "desc": "Средняя длина до лопаток *стоимость может возрасти на 20% при повышенном расходе красителей в связи с густотой волос.", "price": "9 500 ₽"}, {"title": "Стойкое окрашивание DAVINES /длинные", "desc": "Длина ниже лопаток *стоимость может возрасти на 20% при повышенном расходе красителей в связи с густотой и длиной волос.", "price": "13 100 ₽"}, {"title": "Окрашивание корней INSIGHT", "desc": "Услуга нанесения красителя на отросшую часть волос (до 2-3 см) для выравнивания цвета с основной длиной или маскировки седины стойким красителем INSIGHT В услугу входит уход и укладка волос феном. *стоимость может увеличиться на 20% при повышенном расходе красителей из-за густоты волос.", "price": "5 000 ₽"}, {"title": "Тонирование INSIGHT /короткие", "desc": "Волосы длиной до мочки уха. В услугу входит уход и укладка волос феном. Тонирование волос — это бережное окрашивание безаммиачными составами, которые не проникают в структуру волоса, а обволакивают его снаружи. Она позволяет нейтрализовать нежелательные оттенки (например, желтизну у блондинок), придать волосам блеск и восстановить насыщенность цвета после сложного окрашивания. *Стоимость может увеличиться на 20 % при повышенном расходе красителей из-за густоты волос.", "price": "4 500 ₽"}, {"title": "Тонирование INSIGHT /средняя длина", "desc": "Длина волос до лопаток. В услугу входит уход и укладка волос феном. Тонирование волос — это услуга бережного окрашивания безаммиачными составами, которые не проникают в структуру волоса, а обволакивают его снаружи. Она позволяет нейтрализовать нежелательные оттенки (например, желтизну у блондинок), придать волосам блеск и восстановить насыщенность цвета после сложного окрашивания. *стоимость может увеличиться на 20 % при повышенном расходе красителей из-за густоты волос.", "price": "6 500 ₽"}, {"title": "Тонирование INSIGHT /длинные", "desc": "Длина волос ниже лопаток. В услугу входит уход и укладка волос феном. Тонирование волос — это бережное окрашивание безаммиачными составами, которые не проникают в структуру волоса, а обволакивают его снаружи. Оно позволяет нейтрализовать нежелательные оттенки (например, желтизну у блондинок), придать волосам блеск и восстановить насыщенность цвета после сложного окрашивания. *Стоимость может увеличиться на 20% при повышенном расходе красителей из-за густоты волос.", "price": "7 700 ₽"}, {"title": "Стойкое окрашивание INSIGHT /короткие", "desc": "Длина волос до мочки уха. Окрашивание в один тон — классическая процедура нанесения красителя одного оттенка по всей длине волос. Она позволяет освежить натуральный цвет, закрасить седину или кардинально сменить образ (например, с русого на шоколадный). *стоимость может увеличиться на 20% при повышенном расходе красителей из-за густоты волос.", "price": "5 900 ₽"}, {"title": "Стойкое окрашивание INSIGHT /средние", "desc": "Средние, до лопаток *стоимость может увеличиться на 20% при повышенном расходе красителей из-за густоты волос.", "price": "7 100 ₽"}, {"title": "Стойкое окрашивание INSIGHT /длинные", "desc": "Длинные волосы ниже лопаток **стоимость может вырасти на 20% из-за повышенного расхода красителей в связи с густотой и длиной волос.", "price": "9 800 ₽"}, {"title": "Частичное осветление", "desc": "Техника окрашивания, при которой осветляются только отдельные участки или пряди (обычно 10–15% от общего объема), а не вся масса волос. Это позволяет придать прическе глубину, объем и создать эффект «солнечных бликов» без радикальной смены цвета и с минимальным повреждением структуры волос. Окончательная стоимость зависит от длины волос и сложности окрашивания. **Стоимость может увеличиться на 20 % при повышенном расходе красителей из-за густоты и длины волос. **При записи на данную услугу рекомендуем предварительно записаться на бесплатную консультацию, чтобы мастер мог подобрать окрашивание и сориентировать по стоимости услуги.", "price": "8 500 – 16 000 ₽"}, {"title": "Сложное окрашивание", "desc": "Современные техники изменения цвета волос, которые подразумевают создание плавных переходов, бликов и многомерного объема. В отличие от окрашивания в один тон, здесь мастер работает с несколькими оттенками, фольгой, начесом и открытым воздухом. Основные техники: АИРТАЧ: выдувание прядей феном. Дает самый плавный переход от корней, который можно не корректировать до 6–10 месяцев. ШАТУШ: техника с использованием начеса. Создает эффект «выгоревших на солнце» волос с мягкой растушевкой. БАЛАЖ: «рисование» кистью по волосам. Создает естественные блики, имитируя игру света. Стоимость зависит от длины волос и сложности окрашивания. ХЕНДТАЧ: максимальная техника для максимально индивидуального рисунка на волосах. *Стоимость может увеличиться на 20% при повышенном расходе красителей в зависимости от густоты и длины волос. **При записи на данную услугу рекомендуем предварительно прийти на бесплатную консультацию, чтобы мастер мог подобрать окрашивание и сориентировать по стоимости услуги.", "price": "11 000 – 20 000 ₽"}, {"title": "Окрашивание AirTouch", "desc": "*стоимость может возрасти на 20% при повышенном расходе красителей в связи с густотой и длиной волос.", "price": "12 500 – 25 000 ₽"}, {"title": "Цветное окрашивание", "desc": "Техника изменения цвета волос с использованием ярких, неестественных пигментов (розовый, синий, фиолетовый и др.) Оно считается ключевым инструментом самовыражения, сочетая креативность с заботой о здоровье волос. 3000руб до 7000руб INSIGHT 4000руб до 8000руб Davines , TiGi Окончательная стоимость зависит от длины и густоты волос, а также от участка окрашиваемой зоны. Используются прямые пигменты или стойкий безаммиачный краситель", "price": "5 000 – 11 000 ₽"}]}]}, {"id": "haircare", "name": "Уход за волосами", "subgroups": [{"id": "all", "label": "Уход и пилинги", "items": [{"title": "Nashi Argan, Davines Oi, Heart of Glass /доп. уход к стрижке", "desc": "", "price": "3 000 ₽"}, {"title": "NASHI ARGAN уплотнение для сухих и ломких волос", "desc": "", "price": "5 000 ₽"}, {"title": "Увлажняющий уход NASHI ARGAN для сильно поврежденных волос", "desc": "", "price": "5 000 ₽"}, {"title": "Программа Anticalva для роста волос", "desc": "Для всех видов алопеции, когда волосы редеют, средство способно убрать седину, стимулирует рост даже пушковых волос, увлажняет сухую, обезвоженную кожу. В этом пилинге самая высокая концентрация стволовых клеток швейцарского яблока, которые замедляют старение волосяных фолликулов. Восстанавливает структуру волос и возвращает им прежний цвет, стимулирует рост волос, помогает луковицам прижиться после пересадки волос", "price": "3 000 ₽"}, {"title": "Пилинг Antigrasa против жирности", "desc": "Интенсивный пилинг для регуляции секреции сальных желез. Главный помощник при себорее жирного типа. Помогает регулировать выработку кожного сала, не пересушивая волосы и кожу.", "price": "3 000 ₽"}, {"title": "Программа Anticaida стимулирующая, против выпадения с ментолом", "desc": "Против выпадения, стимулирует рост, пробуждает спящие луковицы, улучшает кровообращение в онемевших зонах с помощью ментола. Помогает бороться с диффузным выпадением волос", "price": "3 000 ₽"}, {"title": "Программа Anticaspa против перхоти и шелушения", "desc": "", "price": "3 000 ₽"}, {"title": "Программа детокс СПА", "desc": "С этой маской кожа головы дольше остается чистой, появляется объем и быстрый рост. Программа ухода за кожей головы с активированным древесным углем, виноградной водой, прополисом и витамином В5. Помогает «перезагрузить» кожу головы после внешних воздействий и химических процедур — осветления и окрашивания волос.", "price": "2 500 ₽"}, {"title": "Абсолютная красота волос Davines Oi", "desc": "Бестселлер бренда DAVINES. Придает волосам мгновенный блеск, шелковистость и легкость в расчесывании", "price": "5 000 ₽"}, {"title": "Сияние блонда Davines HEART OF GLASS", "desc": "Обеспечивает уплотнение, защиту и предотвращает ломкость волос. Укрепляет, увлажняет и придает эластичность волосам, защищая их от термического воздействия. Идеально подходит для волос, поврежденных химическим, механическим или термическим воздействием. Восстанавливает поврежденные участки волос без эффекта утяжеления.", "price": "5 000 ₽"}, {"title": "Детокс-скраб для кожи головы DAVINES/HADAT", "desc": "Включает уход за кожей головы и укладку по форме стрижки. Глубокое очищение, которое эффективно и бережно очищает кожу головы и волосы от накопившихся загрязнений и кожного сала: - поры раскрываются для более глубокого питания кожи и проникновения витаминов; - активизируется микроциркуляция крови; - кожа становится более увлажненной и чистой. Ощущение свежести сохраняется надолго.", "price": "3 800 ₽"}, {"title": "Экспресс-уход Hadat /Шелк для волос", "desc": "Восстанавливает сухие и поврежденные волосы. Сочетание масел макадамии и арганы, а также экстрактов алоэ омолаживает и восстанавливает волосы, обеспечивая им глубокое питание, повышая эластичность и придавая блеск", "price": "3 800 ₽"}, {"title": "Премиум-уход HADAT / Глубокое увлажнение", "desc": "Обеспечивает сбалансированное питание, восстанавливает уровень увлажненности, а также способствует укреплению нормальных и сухих волос. Благодаря комплексному воздействию активные ингредиенты проникают в структуру волоса, питая его на молекулярном уровне. Здоровый блеск, плотность волос, эластичность и глубокое увлажнение", "price": "4 500 ₽"}, {"title": "Экспресс-уход DAVINES для сияния волос", "desc": "", "price": "3 800 ₽"}, {"title": "Укрепляющий комплекс DAVINES REPLUMPING", "desc": "Укрепление и увлажнение волос. Придает волосам эластичность и активно увлажняет, сохраняя структуру волос здоровой. Содержит фитоактивные вещества сливы, насыщенные полифенолами и флавоноидами, которые обладают антирадикальным действием и высокой концентрацией витаминов и минералов.", "price": "4 500 ₽"}, {"title": "Питательный комплекс DAVINES NOURISHING", "desc": "Восстановление и питание. Формула, насыщенная растительным кератином, состоящая из смеси аминокислот и рисового протеина, способствует глубокому питанию и увлажнению волос. Заполняет поврежденные участки, предотвращая ломкость волос.", "price": "4 500 ₽"}, {"title": "INSIGHT БИОВОССТАНОВЛЕНИЕ ВОЛОС", "desc": "Для поврежденных, безжизненных, тусклых волос. Придает волосам эластичность, силу и блеск. Насыщает волосы натуральными органическими компонентами, возвращает им прочность и дает ощутимый результат уже после первого применения.", "price": "3 800 ₽"}, {"title": "Коктейль DAVINES TAILORING", "desc": "Индивидуальный коктейль для ваших волос — 24 уникальных рецепта на основе растительных экстрактов, подобранных по типу волос. Неважно, блондинка вы или брюнетка, обладательница сухих, пористых или тонких и лишенных объема волос, столкнулись ли вы с недостатком блеска, тусклостью или ломкостью. Для любых потребностей волос будет подобран коктейль для ухода с мгновенным гарантированным результатом. Вариант ухода подбирается совместно со стилистом исходя из Ваших потребностей и состояния волос. *стоимость может увеличиться на 20% при повышенном расходе в связи с густотой и длиной волос.", "price": "4 500 ₽"}, {"title": "INSIGHT REBUILD реконструкция волос", "desc": "REBUILD — это золотая линия INSIGHT, богатая натуральными ингредиентами, которые помогают восстановить целостность волос, насытить их кератином растительного происхождения, придать им силу и прочность, улучшить их блеск и эластичность. Никаких силиконов, полимеров, пленкообразующих компонентов в составе! Линия REBUILD содержит колоссальную концентрацию активных растительных компонентов (так называемых протеинов для волос), что позволяет глубоко реконструировать волосы. В зависимости от степени повреждения волос требуется от 1 до 5 процедур. Эффект накопительный, результат сохраняется до полугода.", "price": "4 500 ₽"}]}]}, {"id": "massage", "name": "Массаж", "subgroups": [{"id": "main", "label": "Массаж", "items": [{"title": "Массаж /40 минут", "desc": "Детальная проработка зоны на выбор: -спина (включая руки и шею) -шейно-воротниковая зона (включая руки) -ноги (включая поясничный отдел) Определиться с выбором техники можно на месте совместно с мастером", "price": "2 750 ₽"}, {"title": "Всё тело /60 минут", "desc": "Классический / Расслабляющий / Корректирующий", "price": "3 600 ₽"}, {"title": "Всё тело /90 минут", "desc": "Классический / Расслабляющий / Корректирующий", "price": "4 400 ₽"}, {"title": "Всё тело 60 мин/Спортивный Лимфодренажный", "desc": "", "price": "3 850 ₽"}, {"title": "Все тело 90 мин / Спортивный лимфодренажный", "desc": "", "price": "5 600 ₽"}, {"title": "Индийский массаж АБХЬЯНГА /60 минут", "desc": "Масляный массаж всего тела с использованием теплых масел.Помогает достичь глубокого расслабления мышц и нервной системы.", "price": "3 850 ₽"}, {"title": "Индийский массаж АБХЬЯНГА /90 минут", "desc": "Масляный массаж всего тела с использованием теплых масел.Помогает достичь глубокого расслабления мышц и нервной системы.", "price": "5 600 ₽"}, {"title": "Расслабляющий массаж головы и лица", "desc": "40 минут", "price": "2 400 ₽"}, {"title": "Массаж стоп", "desc": "", "price": "1 400 ₽"}, {"title": "ТЕСТ ДРАЙВ массажиста /20 минут", "desc": "К каждому специалисту можно записаться один раз. В услугу входит консультация и 20 минут пробного сеанса. Определиться с выбором техники массажа можно на месте совместно с мастером", "price": "1 000 ₽"}]}, {"id": "spec", "label": "Специалист", "items": [{"title": "МАССАЖ (40 мин.) | Мастер |", "desc": "В данный сеанс массажа входит детальная проработка зоны на выбор: - спины (включая руки и шею) - шейно-воротниковой зоны (включая руки) - ног (включая поясничный отдел) определиться с выбором техники можно на месте совместно с мастером. Продолжительность 40 мин.", "price": "2 500 ₽"}, {"title": "ВСЁ ТЕЛО (60 мин.) | Мастер |", "desc": "Массаж всего тела. Определиться с выбором техники можно на месте вместе с мастером: -классический -расслабляющий -лимфодренажный -спортивный Продолжительность 60 мин.", "price": "3 300 ₽"}, {"title": "ВСЁ ТЕЛО (90 мин.) | Мастер |", "desc": "Массаж всего тела. определиться с выбором техники можно на месте совместно с мастером -классический -расслабляющий -лимфодренажный Продолжительность 90 мин.", "price": "4 000 ₽"}, {"title": "Массаж для женщин Все тело 60 мин/Спортивный Лимфодренажный", "desc": "", "price": "3 500 ₽"}, {"title": "Массаж для женщин Все тело 90 мин/Спортивный Лимфодренажный", "desc": "", "price": "5 200 ₽"}, {"title": "Расслабляющий массаж лица и головы /40 минут", "desc": "", "price": "1 800 ₽"}, {"title": "Тест драйв массажиста /20 минут", "desc": "", "price": "1 000 ₽"}]}]}, {"id": "manicure", "name": "Маникюр", "subgroups": [{"id": "spec", "label": "Специалист", "items": [{"title": "Гигиенический маникюр", "desc": "Гигиеническая обработка кутикулы (комбинированная, аппаратная или классическая), создание формы, полировка ногтевой пластины (по желанию). Снятие гель-лака + 300 р. к стоимости, снятие наращенных ногтей + 500 р. к стоимости. Дополнительно рекомендуем сделать покрытие цветным или лечебным лаком, а также японское глянцевание P.Shine, стоимость по прайсу.", "price": "1 800 ₽"}, {"title": "Пилочный маникюр", "desc": "Без покрытия. Без использования ножниц и аппарата. Обработка ногтевых пластин, боковых валиков и кутикулы специальными пилками разной абразивности. Такой маникюр считается атравматичным, то есть максимально безопасным и щадящим. Во время работы мастер уделяет особое внимание обработке боковых валиков и кутикулы. При этом, в отличие от европейского необрезного маникюра, мастер не размягчает кутикулу, а спиливает ее в сухом виде.", "price": "2 200 ₽"}, {"title": "Японский укрепляющий маникюр", "desc": "Улучшение состояния ногтевой пластины, ее укрепление, питание и восстановление естественного блеска. В услугу входит гигиеническая обработка ногтей (комбинированная, аппаратная или классическая техника) + японское глянцевание P.SHINE. (минеральная паста и полировочная пудра с пчелиным воском) Показания Японский маникюр подходит для поврежденных ногтей (ломких, хрупких и расслаивающихся), после повреждений от покрытий (например, гель-лака, наращивания). ВАЖНО. Однократное посещение дает видимый косметический эффект (гладкость и блеск), но для реального оздоровления ногтевой пластины необходим курс из 3–5 сеансов. Глянцевый блеск после процедуры сохраняется в среднем 2–3 недели. На срок влияют: контакт с водой и бытовой химией, механические нагрузки на ногти, индивидуальные особенности роста ногтевой пластины.", "price": "2 400 ₽"}, {"title": "Маникюр + гель-лак", "desc": "Гигиеническая обработка пальчиков (комбинированная, аппаратная, классическая техника на выбор) + однотонное покрытие гель-лаком. Пожалуйста, если вам требуется ремонт, наращивание, дизайн, укажите это в комментариях к записи", "price": "2 750 ₽"}, {"title": "Маникюр + гель-лак + укрепление / идеальная архитектура", "desc": "Построение правильной и идеальной архитектуры ногтевой пластины, укрепление, исправление загибающихся и скрученных ногтей. Идеальная архитектура обеспечивает долговечность покрытия, предотвращает сколы и отслойки, а также сохраняет естественный вид ногтей. Гигиеническая обработка пальчиков (комбинированная, аппаратная, классическая техника на выбор) + однотонное покрытие гель-лаком + архитектура.", "price": "3 400 ₽"}, {"title": "Пилочный маникюр + гель-лак", "desc": "Без использования ножниц и аппарата. Обработка ногтевых пластин, боковых валиков и кутикулы специальными пилками разной абразивности", "price": "3 200 ₽"}, {"title": "Пилочный маникюр + гель-лак / идеальная архитектура", "desc": "Без использования ножниц и аппарата. Обработка ногтевых пластин, боковых валиков и кутикулы специальными пилками разной абразивности. Формирование правильной и идеальной формы ногтевой пластины, укрепление, исправление загибающихся и скрученных ногтей. Идеальная архитектура обеспечивает долговечность покрытия, предотвращает сколы и отслойки, а также сохраняет естественный вид ногтей.", "price": "3 500 ₽"}, {"title": "Наращивание ногтей", "desc": "Услуга выполняется гелем, полигелем (на верхние или нижние формы)или гелевыми типсами Стоимость зависит от желаемой длины наращивания ногтевой пластины.", "price": "4 000 ₽"}, {"title": "Коррекция наращенных ногтей", "desc": "", "price": "3 600 ₽"}]}, {"id": "lead", "label": "Ведущий специалист", "items": [{"title": "Гигиенический маникюр", "desc": "Гигиеническая обработка кутикулы (комбинированная или аппаратная техники), создание формы, полировка ногтевой пластины (по желанию). снятие гель-лака + 300 р. снятие наращенных ногтей + 500 р. Дополнительно рекомендуем сделать покрытие цветным или лечебным лаком, а также японское глянцевание P.Shine, стоимость по прайсу.", "price": "2 000 ₽"}, {"title": "Пилочный маникюр", "desc": "Без покрытия. Без использования ножниц и аппарата. Обработка ногтевых пластин, боковых валиков и кутикулы пилками разной абразивности. Такой маникюр считается атравматичным, то есть максимально безопасным и щадящим. Во время работы мастер уделяет особое внимание обработке боковых валиков и кутикулы.", "price": "2 500 ₽"}, {"title": "Японский укрепляющий маникюр", "desc": "Улучшение состояния ногтевой пластины, ее укрепление, питание и восстановление естественного блеска. В услугу входит гигиеническая обработка ногтей (комбинированная, аппаратная или классическая техника) + японское глянцевание P.SHINE. (минеральная паста и полировочная пудра с пчелиным воском) Показания Японский маникюр подходит для поврежденных ногтей (ломких, хрупких и расслаивающихся), после повреждений от покрытий (например, гель-лака, наращивания). ВАЖНО. Однократное посещение дает видимый косметический эффект (гладкость и блеск), но для реального оздоровления ногтевой пластины необходим курс из 3–5 сеансов. Глянцевый блеск после процедуры сохраняется в среднем 2–3 недели. На срок влияют: контакт с водой и бытовой химией, механические нагрузки на ногти, индивидуальные особенности роста ногтевой пластины.", "price": "2 650 ₽"}, {"title": "Маникюр + гель-лак", "desc": "Гигиеническая обработка пальчиков (комбинированная или аппаратная техника на выбор) + однотонное покрытие гель-лаком. Пожалуйста, если вам нужен ремонт, наращивание или дизайн, укажите это в комментариях к записи", "price": "3 000 ₽"}, {"title": "Маникюр + гель-лак + укрепление / идеальная архитектура", "desc": "Построение правильной и идеальной архитектуры ногтевой пластины, укрепление, исправление загибающихся и скрученных ногтей. Идеальная архитектура обеспечивает долговечность покрытия, предотвращает сколы и отслойки, а также сохраняет естественный вид ногтей. Гигиеническая обработка пальчиков (комбинированная, аппаратная, классическая техника на выбор) + однотонное покрытие гель-лаком + архитектура.", "price": "3 600 ₽"}, {"title": "Пилочный маникюр + гель-лак", "desc": "Без использования ножниц и аппарата с покрытием гель-лаком. Обработка ногтевых пластин, боковых валиков и кутикулы пилками разной абразивности. Такой маникюр считается атравматичным, то есть максимально безопасным и щадящим. Во время работы мастер уделяет особое внимание обработке боковых валиков и кутикулы.", "price": "3 400 ₽"}, {"title": "Пилочный маникюр + гель-лак /идеальная архитектура", "desc": "Без использования ножниц и аппарата с покрытием гель-лаком. Обработка ногтевых пластин, боковых валиков и кутикулы пилками разной абразивности Построение правильной и идеальной архитектуры ногтевой пластины, укрепление, исправление клюющих и скрученных ногтей.", "price": "3 800 ₽"}, {"title": "Наращивание ногтей", "desc": "Услуга выполняется гелем, полигелем (на верхние или нижние формы) или гелевыми типсами Стоимость зависит от желаемой длины наращивания ногтевой пластины.", "price": "4 300 ₽"}, {"title": "Коррекция наращенных ногтей", "desc": "Обновление наращенных ногтей без полного снятия материала через 3-4 недели после наращивания ногтей", "price": "3 900 ₽"}]}, {"id": "top", "label": "Топ-специалист", "items": [{"title": "Гигиенический маникюр", "desc": "Гигиеническая обработка ногтей (техники комбинированная или аппаратная), создание формы, полировка ногтевой пластины( по желанию). снятие гель-лака + 300 рублей снятие наращенных ногтей + 500 рублей Дополнительно рекомендуем сделать покрытие лаковой базой для восстановления, а также японское глянцевание P.Shine, покрытие IBX, стоимость по прайсу.", "price": "2 200 ₽"}, {"title": "Пилочный маникюр", "desc": "Без покрытия. Без использования ножниц и аппарата. Обработка ногтевых пластин, боковых валиков и кутикулы специальными пилками разной абразивности. Такой маникюр считается атравматичным, то есть максимально безопасным и щадящим. Во время работы мастер уделяет особое внимание обработке боковых валиков и кутикулы. При этом, в отличие от европейского необрезного маникюра, мастер не размягчает кутикулу, а спиливает ее в сухом виде.", "price": "2 750 ₽"}, {"title": "Японский укрепляющий маникюр", "desc": "Улучшение состояния ногтевой пластины, ее укрепление, питание и восстановление естественного блеска. В услугу входит гигиеническая обработка ногтей (комбинированная, аппаратная или классическая техника) + японское глянцевание P.SHINE. (минеральная паста и полировочная пудра с пчелиным воском) Показания Японский маникюр подходит для поврежденных ногтей (ломких, хрупких и расслаивающихся), после повреждений от покрытий (например, гель-лака, наращивания). ВАЖНО. Однократное посещение дает видимый косметический эффект (гладкость и блеск), но для восстановления ногтевой пластины необходим курс из 3–5 сеансов. Глянцевый блеск после процедуры сохраняется в среднем 2–3 недели. На срок влияют: контакт с водой и бытовой химией, механические нагрузки на ногти, индивидуальные особенности роста ногтевой пластины.", "price": "2 850 ₽"}, {"title": "Маникюр + гель-лак", "desc": "Гигиеническая обработка пальчиков (комбинированная, аппаратная, классическая техника на выбор) + однотонное покрытие гель-лаком. Пожалуйста, если вам требуется ремонт, наращивание, дизайн, укажите это в комментариях к записи", "price": "3 300 ₽"}, {"title": "Маникюр + гель-лак + укрепление / идеальная архитектура", "desc": "Построение правильной и идеальной архитектуры ногтевой пластины, укрепление, исправление загибающихся и скрученных ногтей. Идеальная архитектура обеспечивает долговечность покрытия, предотвращает сколы и отслойки, а также сохраняет естественный вид ногтей. Гигиеническая обработка пальчиков (комбинированная, аппаратная, классическая техника на выбор) + однотонное покрытие гель-лаком + архитектура.", "price": "4 000 ₽"}, {"title": "Пилочный маникюр + гель-лак", "desc": "Без использования ножниц и аппарата с покрытием гель-лаком. Обработка ногтевых пластин, боковых валиков и кутикулы пилками разной абразивности. Такой маникюр считается атравматичным, то есть максимально безопасным и щадящим. Во время работы мастер уделяет особое внимание обработке боковых валиков и кутикулы.", "price": "3 700 ₽"}, {"title": "Пилочный маникюр + гель-лак /идеальная архитектура", "desc": "Без использования ножниц и аппарата. Обработка ногтевых пластин, боковых валиков и кутикулы специальными пилками разной абразивности. Формирование правильной и идеальной архитектуры ногтевой пластины, укрепление, исправление загибающихся и скрученных ногтей. Идеальная архитектура обеспечивает долговечность покрытия, предотвращает сколы и отслойки, а также сохраняет естественный вид ногтей.", "price": "4 100 ₽"}, {"title": "Наращивание ногтей", "desc": "Услуга выполняется с использованием геля, полигеля (на верхнюю или нижнюю часть ногтя) или гелевых типсов. Стоимость зависит от желаемой длины наращивания ногтевой пластины.", "price": "4 800 ₽"}, {"title": "Коррекция наращенных ногтей", "desc": "Обновление наращенных ногтей без полного снятия материала через 3-4 недели после наращивания", "price": "4 400 ₽"}]}, {"id": "extra", "label": "Доп. услуги", "items": [{"title": "Бондирование ногтей / доп. к гигиене", "desc": "Дополнительная услуга к гигиеническому или пильному маникюру. Ультратонкое гелевое покрытие, которое выглядит как натуральные ногти и носится до 3 недель. Идеально для тех, кто любит «чистый» маникюр без ощущения геля. -быстрое выполнение (до 1-1,5 часа вместе с маникюром) -естественный внешний вид -укрепление натуральных ногтей -комфортная носка без отслоек ! Важно - в процессе носки, по мере отрастания, необходимо убирать длину (подпиливать пилочкой)", "price": "1 000 ₽"}, {"title": "SPA-ритуал для рук", "desc": "Состав и сочетание продуктов значительно улучшают состояние кожи рук и ног, стимулируют обновление клеток эпидермиса, повышают упругость и эластичность кожи. Первая ступень ухода Spa System — скраб. Он очищает кожу от ороговевших слоев. Ускоряет процессы восстановления клеток эпидермиса. Вторая ступень ухода Spa System — маска. Повышает упругость и эластичность кожи, питает ее и восстанавливает", "price": "800 ₽"}, {"title": "SPA-уход с массажной свечой", "desc": "", "price": "500 ₽"}, {"title": "Покрытие декоративными пленками", "desc": "Доп. услуга к гигиеническому или пилочному маникюру Данная технология надежно защищает ногти от всевозможных внешних воздействий, может быть с дизайном и без. Показания: - аллергия на гель-лаки или другие виды покрытий. - мягкие или ломкие ногти. Плёнка помогает защитить такие ногти от повреждений. В отличие от толстого и жёсткого слоя гель-лака, тонкое плёночное покрытие снижает риск онихолизиса (отслоения ногтевой пластины). - наличие неровностей или дефектов на ногтях. Плёнка визуально выравнивает поверхность ногтя и скрывает мелкие недостатки. - чувствительная кожа вокруг ногтей. Поскольку плёнка минимально контактирует с кожей, она подходит для людей с чувствительной кожей. - периоды лечения ногтей. Например, при лечении грибка или онихолизиса нельзя делать стойкое покрытие (гель-лак), и плёнка становится альтернативой. AmiNails -1500 руб WrapNails 2000 руб", "price": "1 000 ₽"}, {"title": "Восстановление ногтей IBX", "desc": "IBX System – это инновационная система восстановления ногтей. Она содержит натуральные ингредиенты, которые проникают внутрь ногтевой пластины и сцепляют деформированные чешуйки. Происходит оздоровление ногтя изнутри, поэтому снаружи мы также видим, что ногти становятся крепкими и сияющими. IBX-лечение состоит из двух этапов и его можно совмещать с обычным покрытием и гель-лаком: — Этап #1 — IBX Repair Содержит масла авокадо и жожоба, которые глубоко питают, увлажняют и стимулируют рост здоровых ногтей. — Этап #2 — Укрепление ногтевых пластин Создаем защитный барьер, который предотвращает вредное воздействие температур, воды и химических факторов. Результат от IBX заметен уже после первого применения: ногти становятся ровными, здоровыми и сияющими.", "price": "500 ₽"}, {"title": "Покрытие цветным лаком", "desc": "Нанесение обычного декоративного лака на ногти после выполнения гигиенического маникюра", "price": "500 ₽"}, {"title": "Покрытие восстанавливающим лаком IQ", "desc": "Укрепление и восстановление ногтевой пластины с использованием профессиональных составов. Такие лаки содержат специальные компоненты, которые улучшают состояние ногтей, предотвращают ломкость, сухость и растрескивание, а также способствуют их укреплению.", "price": "300 ₽"}, {"title": "Комплекс полное снятие покрытия гель лак", "desc": "Полное снятие покрытия гель лак фрезой и жидкостью, опил длины и придание формы ногтям, покрытие прозрачной восстанавливающей лаковой базой, нанесение масла и легкий массаж с кремом.", "price": "900 ₽"}, {"title": "Комплекс полное снятие наращенных ногтей + лак", "desc": "Полное снятие наращенных ногтей при помощи фрезы и жидкости, опил длины и придание формы ногтям, покрытие прозрачной восстанавливающей лаковой базой, нанесение масла и легкий массаж с кремом.", "price": "1 100 ₽"}, {"title": "Дизайн /все ногти", "desc": "Дизайн наносится на все ногти. Френч , втирка, градиент аэропуфингом, фольга - 500р Более сложные дизайны рассчитываются от 60р за 1 ноготь, в зависимости от сложности работы. Стоимость сложного дизайна рассчитывается индивидуально. Для уточнения стоимости можно отправить фото дизайна.", "price": "500 – 1 000 ₽"}]}]}, {"id": "pedicure", "name": "Педикюр", "subgroups": [{"id": "spec", "label": "Специалист", "items": [{"title": "Экспресс педикюр /без покрытия", "desc": "Гигиеническая обработка пальчиков, полировка ногтей, нанесение масла и профессионального крема для стоп + легкий массаж ног Противопоказания - грибковых поражениях ногтей и кожи стоп; - открытых ранах, трещинах или воспалениях в области пальцев; - кожных заболеваниях в активной фазе (экзема, псориаз и др.); - аллергии на используемые средства; - нарушениях кровообращения в нижних конечностях (требуется консультация врача).", "price": "2 200 ₽"}, {"title": "Экспресс педикюр /гель лак", "desc": "Гигиеническая обработка пальчиков, покрытие однотонным гель лаком, нанесение масла и крема для стоп + легкий массаж ног Противопоказания - грибковых поражениях ногтей и кожи стоп; - открытых ранах, трещинах или воспалениях в области пальцев; - кожных заболеваниях в активной фазе (экзема, псориаз и др.); - аллергии на используемые средства; - нарушениях кровообращения в нижних конечностях (требуется консультация врача).", "price": "2 850 ₽"}, {"title": "Полный педикюр SMART /без покрытия", "desc": "Технология обработки стоп и и ногтей с помощью специального аппарата и абразивных дисков. Метод позволяет бережно удалить ороговевшую кожу, мозоли, натоптыши и трещины, а также добиться гладкой и шелковистой поверхности стоп, придать красоту ногтям Смарт-педикюр подходит практически всем, включая людей с сахарным диабетом, вросшими ногтями, чувствительной кожей, гипергидрозом, во время беременности и грудного вскармливания", "price": "3 050 ₽"}, {"title": "Полный педикюр SMART /гель лак", "desc": "Технология обработки стоп и и ногтей с помощью специального аппарата и абразивных дисков. Метод позволяет бережно удалить ороговевшую кожу, мозоли, натоптыши и трещины, а также добиться гладкой и шелковистой поверхности стоп, придать красоту ногтям Смарт-педикюр подходит практически всем, включая людей с сахарным диабетом, вросшими ногтями, чувствительной кожей, гипергидрозом, во время беременности и грудного вскармливания", "price": "3 650 ₽"}, {"title": "Полный педикюр GOLDEN TRACE /без покрытия", "desc": "Услуга по уходу за стопами и ногтями, которая использует специализированные препараты на основе энзимов, мицелл и фруктовых кислот. Метод позволяет деликатно удалить огрубевшую кожу, мозоли, натоптыши, а также обеспечить увлажнение и регенерацию кожи. Услуга не требует механического воздействия (замачивания, спиливания), что делает её атравматичной и подходящей для чувствительной кожи Противопоказания - Аллергия на компоненты препаратов - Активные грибковые инфекции (микозы) в стадии обострения - Открытые раны, гнойные воспаления - Онкологические заболевания (требуется консультация врача) В услугу входит препаратная обработка стоп и обработка пальчиков, полировка ногтей, нанесение масла и профессионального крема для стоп + легкий массаж ног", "price": "3 700 ₽"}, {"title": "Полный педикюр GOLDEN TRACE /гель лак", "desc": "Услуга по уходу за стопами и ногтями, которая использует специализированные препараты на основе энзимов, мицелл и фруктовых кислот. Метод позволяет деликатно удалить огрубевшую кожу, мозоли, натоптыши, а также обеспечить увлажнение и регенерацию кожи. Услуга не требует механического воздействия (замачивания, спиливания), что делает её атравматичной и подходящей для чувствительной кожи Противопоказания - Аллергия на компоненты препаратов - Активные грибковые инфекции (микозы) в стадии обострения - Открытые раны, гнойные воспаления - Онкологические заболевания (требуется консультация врача) В услугу входит препаратная обработка стоп и обработка пальчиков с однотонным покрытием гель лак, полировка ногтей, нанесение масла и профессионального крема для стоп + легкий массаж ног", "price": "4 100 ₽"}, {"title": "Обработка стоп SMART", "desc": "Технология обработки стоп с помощью специального аппарата и абразивных дисков. Метод позволяет бережно удалить ороговевшую кожу, мозоли, натоптыши и трещины, а также добиться гладкой и шелковистой поверхности стоп. Смарт-педикюр подходит практически всем, включая людей с сахарным диабетом, вросшими ногтями, чувствительной кожей, гипергидрозом, во время беременности и грудного вскармливания", "price": "2 050 ₽"}, {"title": "Обработка стоп GOLDEN TRACE", "desc": "Препаратный педикюр, который выполняется с использованием специальных составов на основе энзимов, мицелл и фруктовых кислот. Метод не требует механического воздействия (замачивания, спиливания или шлифовки), что делает его атравматичным и подходящим для чувствительной кожи Проблемы, которые решает педикюр Golden Trace - Огрубевшая кожа стоп, гиперкератоз - Мозоли, натоптыши, стержневые мозоли - Глубокие трещины и раны на пятках - Вросшие ногти - Чрезмерное потение стоп (гипергидроз) - Склонность к появлению мозолей -Диабетическая стопа", "price": "2 400 ₽"}]}, {"id": "lead", "label": "Ведущий специалист", "items": [{"title": "Экспресс педикюр /без покрытия", "desc": "Гигиеническая обработка пальчиков, полировка ногтей, нанесение масла и профессионального крема для стоп + легкий массаж ног Противопоказания - грибковых поражениях ногтей и кожи стоп; - открытых ранах, трещинах или воспалениях в области пальцев; - кожных заболеваниях в активной фазе (экзема, псориаз и др.); - аллергии на используемые средства; - нарушениях кровообращения в нижних конечностях (требуется консультация врача).", "price": "2 400 ₽"}, {"title": "Экспресс педикюр /гель лак", "desc": "Гигиеническая обработка пальчиков, покрытие однотонным гель лаком, нанесение масла и крема для стоп + легкий массаж ног Противопоказания - грибковых поражениях ногтей и кожи стоп; - открытых ранах, трещинах или воспалениях в области пальцев; - кожных заболеваниях в активной фазе (экзема, псориаз и др.); - аллергии на используемые средства; - нарушениях кровообращения в нижних конечностях (требуется консультация врача).", "price": "3 050 ₽"}, {"title": "Полный педикюр SMART /без покрытия", "desc": "Технология обработки стоп и ногтей с помощью специального аппарата и абразивных дисков. Метод позволяет бережно удалить ороговевшую кожу, мозоли, натоптыши и трещины, а также добиться гладкой и шелковистой поверхности стоп. Смарт-педикюр подходит практически всем, в том числе людям с сахарным диабетом, вросшими ногтями, чувствительной кожей, гипергидрозом, беременным и кормящим женщинам", "price": "3 350 ₽"}, {"title": "Полный педикюр SMART /гель-лак", "desc": "Технология обработки стоп и ногтей с помощью специального аппарата и абразивных дисков. Метод позволяет бережно удалить ороговевшую кожу, мозоли, натоптыши и трещины, а также добиться гладкой и шелковистой поверхности стоп, придать красоту ногтям. Смарт-педикюр подходит практически всем, в том числе людям с сахарным диабетом, вросшими ногтями, чувствительной кожей, гипергидрозом, беременным и кормящим", "price": "3 850 ₽"}, {"title": "Полный педикюр GOLDEN TRACE /без покрытия", "desc": "Услуга по уходу за стопами и ногтями с использованием специализированных препаратов на основе энзимов, мицелл и фруктовых кислот. Метод позволяет деликатно удалить огрубевшую кожу, мозоли, натоптыши, а также обеспечить увлажнение и регенерацию кожи. Услуга не требует механического воздействия (замачивания, спиливания), что делает ее атравматичной и подходящей для чувствительной кожи. Противопоказания: - аллергия на компоненты препаратов; - активные грибковые инфекции (микозы) в стадии обострения; - открытые раны, гнойные воспаления; - онкологические заболевания (требуется консультация врача). В услугу входит обработка стоп и пальчиков, полировка ногтей, нанесение масла и профессионального крема для стоп + легкий массаж ног", "price": "3 900 ₽"}, {"title": "Полный педикюр GOLDEN TRACE /гель-лак", "desc": "Услуга по уходу за стопами и ногтями с использованием специализированных препаратов на основе энзимов, мицелл и фруктовых кислот. Метод позволяет деликатно удалить огрубевшую кожу, мозоли, натоптыши, а также обеспечить увлажнение и регенерацию кожи. Услуга не требует механического воздействия (замачивания, спиливания), что делает ее атравматичной и подходящей для чувствительной кожи. Противопоказания: - аллергия на компоненты препаратов; - активные грибковые инфекции (микозы) в стадии обострения; - открытые раны, гнойные воспаления; - онкологические заболевания (требуется консультация врача). В услугу входит обработка стоп и пальчиков однотонным гель-лаком, полировка ногтей, нанесение масла и профессионального крема для стоп + легкий массаж ног", "price": "4 400 ₽"}, {"title": "Обработка стоп SMART", "desc": "Технология обработки стоп с помощью специального аппарата и абразивных дисков. Метод позволяет бережно удалить ороговевшую кожу, мозоли, натоптыши и трещины, а также добиться гладкой и шелковистой поверхности стоп. Смарт-педикюр подходит практически всем, в том числе людям с сахарным диабетом, вросшими ногтями, чувствительной кожей, гипергидрозом, беременным и кормящим женщинам.", "price": "2 300 ₽"}, {"title": "Обработка стоп GOLDEN TRACE", "desc": "Препаратный педикюр, который выполняется с использованием специальных составов на основе энзимов, мицелл и фруктовых кислот. Метод не требует механического воздействия (замачивания, спиливания или шлифовки), что делает его атравматичным и подходящим для чувствительной кожи. Проблемы, которые решает педикюр Golden Trace: - огрубевшая кожа стоп, гиперкератоз; - мозоли, натоптыши, стержневые мозоли; - глубокие трещины и раны на пятках; - вросшие ногти; - повышенная потливость стоп (гипергидроз); - склонность к появлению мозолей; - диабетическая стопа.", "price": "2 600 ₽"}]}, {"id": "top", "label": "Топ-специалист", "items": [{"title": "Экспресс педикюр /без покрытия", "desc": "Гигиеническая обработка пальчиков, полировка ногтей, нанесение масла и профессионального крема для стоп + легкий массаж ног Противопоказания - грибковых поражениях ногтей и кожи стоп; - открытых ранах, трещинах или воспалениях в области пальцев; - кожных заболеваниях в активной фазе (экзема, псориаз и др.); - аллергии на используемые средства; - нарушениях кровообращения в нижних конечностях (требуется консультация врача).", "price": "2 600 ₽"}, {"title": "Экспресс педикюр /гель лак", "desc": "Гигиеническая обработка пальчиков, покрытие однотонным гель лаком, нанесение масла и крема для стоп + легкий массаж ног Противопоказания - грибковых поражениях ногтей и кожи стоп; - открытых ранах, трещинах или воспалениях в области пальцев; - кожных заболеваниях в активной фазе (экзема, псориаз и др.); - аллергии на используемые средства; - нарушениях кровообращения в нижних конечностях (требуется консультация врача).", "price": "3 350 ₽"}, {"title": "Полный педикюр SMART /без покрытия", "desc": "Технология обработки стоп и ногтей с помощью специального аппарата и абразивных дисков. Метод позволяет бережно удалить ороговевшую кожу, мозоли, натоптыши и трещины, а также добиться гладкой и шелковистой поверхности стоп, придать красоту ногтям. Смарт-педикюр подходит практически всем, в том числе людям с сахарным диабетом, вросшими ногтями, чувствительной кожей, гипергидрозом, беременным и кормящим женщинам", "price": "3 800 ₽"}, {"title": "Полный педикюр SMART /гель-лак", "desc": "Технология обработки стоп и ногтей с помощью специального аппарата и абразивных дисков. Метод позволяет бережно удалить ороговевшую кожу, мозоли, натоптыши и трещины, а также добиться гладкой и шелковистой поверхности стоп, придать красоту ногтям. Смарт-педикюр подходит практически всем, в том числе людям с сахарным диабетом, вросшими ногтями, чувствительной кожей, гипергидрозом, беременным и кормящим женщинам", "price": "4 200 ₽"}, {"title": "Полный педикюр GOLDEN TRACE /без покрытия", "desc": "Услуга по уходу за стопами и ногтями с использованием специализированных препаратов на основе энзимов, мицелл и фруктовых кислот. Метод позволяет деликатно удалить огрубевшую кожу, мозоли, натоптыши, а также обеспечить увлажнение и регенерацию кожи. Услуга не требует механического воздействия (замачивания, спиливания), что делает ее атравматичной и подходящей для чувствительной кожи. Противопоказания: - аллергия на компоненты препаратов; - активные грибковые инфекции (микозы) в стадии обострения; - открытые раны, гнойные воспаления; - онкологические заболевания (требуется консультация врача). В услугу входит обработка стоп и пальчиков препаратами, полировка ногтей, нанесение масла и профессионального крема для стоп + легкий массаж ног", "price": "4 100 ₽"}, {"title": "Полный педикюр GOLDEN TRACE /гель-лак", "desc": "Услуга по уходу за стопами и ногтями, которая использует специализированные препараты на основе энзимов, мицелл и фруктовых кислот. Метод позволяет деликатно удалить огрубевшую кожу, мозоли, натоптыши, а также обеспечить увлажнение и регенерацию кожи. Услуга не требует механического воздействия (замачивания, спиливания), что делает её атравматичной и подходящей для чувствительной кожи Противопоказания - Аллергия на компоненты препаратов - Активные грибковые инфекции (микозы) в стадии обострения - Открытые раны, гнойные воспаления - Онкологические заболевания (требуется консультация врача) В услугу входит препаратная обработка стоп и обработка пальчиков с однотонным покрытием гель лак, полировка ногтей, нанесение масла и профессионального крема для стоп + легкий массаж ног", "price": "4 800 ₽"}, {"title": "Обработка стоп SMART", "desc": "Технология обработки стоп с помощью специального аппарата и абразивных дисков. Метод позволяет бережно удалить ороговевшую кожу, мозоли, натоптыши и трещины, а также добиться гладкой и шелковистой поверхности стоп. Смарт-педикюр подходит практически всем, включая людей с сахарным диабетом, вросшими ногтями, чувствительной кожей, гипергидрозом, во время беременности и грудного вскармливания", "price": "2 600 ₽"}, {"title": "Обработка стоп GOLDEN TRACE", "desc": "Обработка стоп на препаратной линии Golden Trace", "price": "2 900 ₽"}]}, {"id": "extra", "label": "Доп. услуги", "items": [{"title": "Бондирование ногтей /доп. к педикюру", "desc": "Дополнительная услуга к педикюру без покрытия Ультратонкое гелевое покрытие, которое выглядит как натуральные ногти и носится до 3-х недель. -быстрое выполнение -естественный внешний вид -укрепление натуральных ногтей -комфортная носка без отслоек ! Важно - в процессе носки, по мере отрастания, необходимо убирать длину (подпиливать пилочкой)", "price": "1 000 ₽"}, {"title": "СПА ритуал для ног", "desc": "Глубокое очищение, смягчение, увлажнение и восстановление кожи стоп. В состав продуктов входит пептидный комплекс и гиалуроновая кислота.", "price": "1 000 ₽"}, {"title": "SPA-уход с массажной свечой", "desc": "Массажная свеча из кокосового воска и питательных масел созданы для тёплого ухода за кожей: при массажных движениях и соприкосновении с кожей состав постепенно впитывается, смягчает кожу и оставляет на ней приятный аромат.", "price": "500 ₽"}, {"title": "Покрытие цветным лаком", "desc": "Нанесение обычного декоративного лака на ногти после выполнения гигиенического маникюра", "price": "500 ₽"}, {"title": "Покрытие восстанавливающим лаком IQ", "desc": "Укрепление и восстановление ногтевой пластины с использованием профессиональных составов. Такие лаки содержат специальные компоненты, которые улучшают состояние ногтей, предотвращают ломкость, сухость и растрескивание, а также способствуют их укреплению.", "price": "300 ₽"}, {"title": "Покрытие декоративными пленками", "desc": "Дополнительная услуга к педикюру без покрытия Пленки - настоящее спасение для людей, страдающих аллергией на компоненты гель-лака, а также для тех, кто сталкивался с ожогами ногтевой пластины или другими негативными последствиями агрессивных химических составов. Этот вид покрытия также идеально подходит для подростков, чьи ногти находятся в процессе формирования, а также для клиентов, которым стойкие покрытия противопоказаны по медицинским показаниям, например, в ходе лечения у подолога. Пленки AmiNails -1500р, Provocative Nails 2000р", "price": "1 500 ₽"}, {"title": "Дизайн ноги /все ногти", "desc": "Френч, втирка, градиент", "price": "500 ₽"}, {"title": "Комплекс полное снятие гель лак + лак", "desc": "", "price": "900 ₽"}]}]}, {"id": "brows", "name": "Брови", "subgroups": [{"id": "all", "label": "Оформление и укладка", "items": [{"title": "Органическая укладка ORGANIC BROW", "desc": "Уникальная органическая укладка для ухода и восстановления бровей без агрессивного химического воздействия. В её основе мощный витаминный комплекс, который направлен на глубокое восстановление, укрепление и смягчение волосков. После органической укладки Ваши брови становятся невероятно послушными, объёмными и идеально укладываются, создавая эффект натурального ламинирования, который сохраняется до месяца. Основные противопоказания: - Индивидуальная непереносимость компонентов (витамин B, травы). - Повреждения кожи в зоне бровей (ранки, ссадины, ожоги). - Кожные заболевания в стадии обострения (дерматит, псориаз).", "price": "2 000 ₽"}, {"title": "NEW Органическая укладка ORGANIC BROW + коррекция и окрашивание", "desc": "Уникальная органическая укладка для ухода и восстановления бровей без агрессивного химического воздействия. В её основе мощный витаминный комплекс, который направлен на глубокое восстановление, укрепление и смягчение волосков. После органической укладки Ваши брови становятся невероятно послушными, объёмными и идеально укладываются, создавая эффект натурального ламинирования, который сохраняется до месяца. Основные противопоказания: - Индивидуальная непереносимость компонентов (витамин B, травы). - Повреждения кожи в зоне бровей (ранки, ссадины, ожоги). - Кожные заболевания в стадии обострения (дерматит, псориаз).", "price": "3 500 ₽"}, {"title": "Оформление бровей /мастер", "desc": "Комплекс включает создание формы, коррекцию воском, пинцетом и окрашивание (хной или краской)", "price": "2 000 ₽"}, {"title": "Оформление бровей /топ мастер", "desc": "Комплекс включает создание формы, коррекцию воском, пинцетом и окрашивание (хной или краской)", "price": "2 400 ₽"}, {"title": "Коррекция бровей | мастер", "desc": "Удаление лишних волосков для поддержания уже существующей формы и придания бровям аккуратного, ухоженного вида. В отличие от моделирования (создания формы с нуля), коррекция фокусируется на устранении \"пушка\" и отдельных волосков, выходящих за границы основного контура", "price": "1 200 ₽"}, {"title": "Коррекция бровей /топ мастер", "desc": "Удаление лишних волосков для поддержания уже существующей формы и придания бровям аккуратного, ухоженного вида. В отличие от моделирования (создания формы с нуля), коррекция фокусируется на устранении \"пушка\" и отдельных волосков, выходящих за границы основного контура", "price": "1 400 ₽"}, {"title": "Окрашивание бровей /мастер", "desc": "Без коррекции, придание цвета волоскам и коже для создания более густого и чёткого контура", "price": "1 200 ₽"}, {"title": "Окрашивание бровей хной,краской /топ мастер", "desc": "Без коррекции, придание цвета волоскам и коже для создания более густого и чёткого контура", "price": "1 400 ₽"}, {"title": "Долговременная укладка бровей /мастер", "desc": "В услугу входит ламинирование , коррекция и окрашивание бровей. Естественные, широкие брови — главный тренд последних лет. Правильная форма бровей и стильная их укладка – это то, к чему стремится каждая современная девушка. Сэкономить время, отведенное на макияж, и при этом не беспокоиться о том, что в течении дня ваши брови будут выглядеть не идеально, поможет долговременная укладка бровей. Под данной услугой подразумевают ламинирование волосков и их фиксацию в нужном направлении. После завершения работы, брови приобретают выразительный цвет и блеск. а все волоски идеально уложены и зафиксированы. Благодаря применению профессиональных составов, удается не только улучшить внешний вид, но и позаботиться о здоровье волосков – об их восстановлении, преображении и уходе. Такая процедура станет беспроигрышным решением для девушек с: — жесткими волосками – это обусловлено тем, что осуществить укладку в таком случае весьма непросто; — густыми бровями – укладка каждого волоска является настоящим мучением; — неправильно растущими бровями, которые постоянно выбираются из общей линии, растут в разные стороны (справиться с ними дома не каждой под силу).", "price": "3 000 ₽"}, {"title": "Долговременная укладка бровей /топ-мастер", "desc": "В услугу входит ламинирование , коррекция и окрашивание бровей. Естественные, широкие брови — главный тренд последних лет. Правильная форма бровей и стильная их укладка – это то, к чему стремится каждая современная девушка. Сэкономить время, отведенное на макияж, и при этом не беспокоиться о том, что в течении дня ваши брови будут выглядеть не идеально, поможет долговременная укладка бровей. Под данной услугой подразумевают ламинирование волосков и их фиксацию в нужном направлении. После завершения работы, брови приобретают выразительный цвет и блеск. а все волоски идеально уложены и зафиксированы. Благодаря применению профессиональных составов, удается не только улучшить внешний вид, но и позаботиться о здоровье волосков – об их восстановлении, преображении и уходе. Такая процедура станет беспроигрышным решением для девушек с: — жесткими волосками – это обусловлено тем, что осуществить укладку в таком случае весьма непросто; — густыми бровями – укладка каждого волоска является настоящим мучением; — неправильно растущими бровями, которые постоянно выбираются из общей линии, растут в разные стороны (справиться с ними дома не каждой под силу).", "price": "3 500 ₽"}, {"title": "Ламинирование+окрашивание бровей /мастер", "desc": "без коррекции", "price": "2 400 ₽"}, {"title": "Ламинирование+окрашивание /топ мастер", "desc": "Без коррекции", "price": "2 700 ₽"}, {"title": "Ламинирование+коррекция бровей /мастер", "desc": "Ламинирование+ коррекция бровей ( без окрашивания)", "price": "2 200 ₽"}, {"title": "Ламинирование+коррекция /топ мастер", "desc": "Без окрашивания", "price": "2 500 ₽"}, {"title": "Счастье для бровей", "desc": "Услуга интенсивного восстановления, глубокого увлажнения и уплотнения волосков при помощи концентрированного ботокса (эликсира). В отличие от долговременной укладки, это уход, который делает брови мягкими, блестящими и послушными без изменения их структуры. Плюсы: - активация роста волосков; - закрытие кутикулы и закрепление пигмента в волосе; - предотвращение затемнения при окрашивании; - смягчение структуры волоса и придание эластичности.", "price": "600 ₽"}]}]}, {"id": "lashes", "name": "Ресницы", "subgroups": [{"id": "lashes_main", "label": "Ламинирование и наращивание", "items": [{"title": "Окрашивание ресниц краской", "desc": "Окрашивание верхних и нижних ресниц профессиональной краской. Скидка 10% на окрашивание ресниц в комплексе (наращивание ресниц, оформление или долговременная укладка бровей)", "price": "1 300 ₽"}, {"title": "Ламинирование ресниц InLei (Италия)", "desc": "Услуга, которая сделает Ваш взгляд более выразительным и решит проблему прямых и вниз растущих ресниц. Преимущества: - идеальный и стабильный завиток даже на самых \"упрямых\" ресницах; - увеличивает толщину ресниц до 30% за 3 процедуры; - питает и восстанавливает структуру ресниц, укрепляет волосяную луковицу. Продукт INLEI разработан в Италии и прошёл все клинические испытания в исследовательском институте Милана.", "price": "3 600 ₽"}, {"title": "Экспресс наращивание ресниц /мастер", "desc": "Эффект натуральных, чуть подкрашенных ресниц. Равномерная проработка ресничек не на 100%, а на 50-70% примерно.", "price": "2 600 ₽"}, {"title": "Классическое наращивание ресниц /мастер", "desc": "Наращивание искусственных ресниц 1 к 1 натуральной реснице. Заполнение ресничного ряда на 100%. Все параметры мастер подбирает индивидуально (цвет, изгиб, толщина, эффект).", "price": "3 300 ₽"}, {"title": "Полуторное наращивание ресниц /мастер", "desc": "Технология, которая сочетает классическое и объёмное наращивание. Мастер чередует одиночные ресницы с пучками из двух, создавая естественную густоту без излишней кукольности. Все параметры мастер подбирает индивидуально (изгиб, толщина, цвет, эффект).", "price": "3 500 ₽"}, {"title": "Двойное наращивание ресниц /мастер", "desc": "Объёмное наращивание, при котором к каждой родной реснице приклеивают по две искусственных. Кончики искусственных ресниц направлены в разные стороны, что создаёт дополнительный объём. Все параметры мастер подбирает индивидуально (изгиб, толщина, цвет, эффект).", "price": "3 700 ₽"}, {"title": "Тройное наращивание ресниц /мастер", "desc": "Объемное наращивание, при котором к каждой натуральной ресничке мастер приклеивает пучок из трех искусственных. Особенности процедуры: - увеличение густоты родных ресниц в три раза; - продолжительная носка (4–6 недель); - эффектный вид даже на редких ресницах. Все параметры мастер подбирает индивидуально (изгиб, толщина, цвет, эффект).", "price": "4 000 ₽"}, {"title": "Наращивание уголков /мастер", "desc": "Натуральный лисий или эффект стрелки за счет наращивания ресниц от внешнего угла до середины глаза", "price": "2 400 ₽"}, {"title": "Эффекты «Мокрый», «Лучики» /доплата", "desc": "«Мокрый эффект» — техника, при которой ресницы выглядят так, будто вы только что умылись или вышли из бассейна. Реснички соединяются в тонкие острые «лучики» или пучки с нераскрытым кончиком. Визуально выглядит ярче «классики». Считается одним из самых стойких видов наращивания, так как пучки имеют большую площадь сцепления со своей ресницей. «Эффект лучиков» Такой вариант наращивания заключается в том, что искусственные реснички имеют большую длину, чем натуральные. Достигается эффект аккуратного, но естественного взгляда. Ресницам придается дополнительный объем.", "price": "500 ₽"}, {"title": "Моделирование идеального взгляда", "desc": "Наращивание ресниц в классическом или двойном объеме. В стоимость входит выполнение любых трендовых эффектов", "price": "3 800 ₽"}]}]}, {"id": "cosmetology", "name": "Косметология", "subgroups": [{"id": "all", "label": "Эстетическая косметология", "items": [{"title": "3 в 1 Безинъекционное омоложение SKINDEX / лицо и шея", "desc": "Хотите мгновенное восстановление и омоложение кожи лица и тела? Тогда безинъекционное омоложение Скиндекс — идеальный выбор для вас! Что включает в себя услуга: - Атравматичная газожидкостная чистка лица (аквапилинг, газожидкостный пилинг) - Безинъекционное введение сыворотки с пептидами Cleopine методом барофореза (альтернатива мезотерапии, биоревитализации) - 3D лимфодренажный массаж Услуга длится всего 1 час, не требует реабилитационного периода, а эффект заметен сразу после первой процедуры. Полный курс омоложения состоит из 6 процедур", "price": "5 500 ₽"}, {"title": "3в1 Безинъекционное омоложение SKINDEX /лицо, шея и зона декольте", "desc": "Хотите мгновенно восстановить и омолодить кожу лица и тела? Тогда безинъекционное омоложение Скиндексом — идеальный выбор для вас! Что включает в себя услуга: - Атравматичная газожидкостная чистка лица (аквапилинг, газожидкостный пилинг) - Безинъекционное введение сыворотки с пептидами Cleopine методом барофореза (альтернатива мезотерапии, биоревитализации) - 3D лимфодренажный массаж Услуга длится всего 1 час, не требует реабилитационного периода, а эффект заметен сразу после первой процедуры. Полный курс омоложения состоит из 6 услуг", "price": "7 000 ₽"}, {"title": "Пластический массаж лица /60 минут", "desc": "Глубокое воздействие на ткани, позволяющее «лепить» форму лица, создавать его контуры и линии, прорабатывать все проблемные зоны.", "price": "2 800 ₽"}, {"title": "Косметический массаж лица /40 минут", "desc": "Включает классический массаж лица, а именно совокупность приемов механического воздействия руками на поверхность кожи в виде растираний и надавливаний по специальным линиям. Методика, замедляющая процесс старения, проводится в любом возрасте, без привязки к типу кожного покрова. Массаж повышает эластичность и упругость кожи, а также улучшает микроциркуляцию крови.", "price": "2 000 ₽"}, {"title": "Карбокситерапия", "desc": "Мгновенное насыщение кожи лица кислородом и антиоксидантами. Углекислый газ восстанавливает кровообращение, благодаря чему достигается потрясающий эффект: -увлажнение и выравнивание цвета лица -смягчение симптомов угревой болезни -контроль обострений розацеа -сужение пор -лифтинг-эффект -осветление тона лица -комплексное улучшение состояния кожи", "price": "3 300 ₽"}, {"title": "Комбинированная чистка лица", "desc": "Сочетание двух методик очищения кожи лица: мануальной и ультразвуковой. Косметолог не убирает милиумы Противопоказания к чистке лица: • нарушение целостности кожного покрова лица (раны, царапины, ссадины и т. д.) • обострение угревой сыпи и других воспалительных процессов кожи • обострение имеющегося кожного заболевания (псориаза, герпеса, нейродермита и др.) • повышенная температура, лихорадка, инфекционные заболевания • беременность • купероз или крупные родинки • ломкие, расширенные сосуды • астма, сердечно-сосудистые заболевания", "price": "3 500 ₽"}, {"title": "УЗ-чистка лица", "desc": "Волны ультразвукового аппарата воздействуют на верхние слои эпидермиса, нагревая кожу. Удаляются ороговевшие клетки и излишки себума, образующегося в сальных железах. При проведении ультразвуковой косметической процедуры воздействие будет более бережным, чем при механическом очищении, а результат очищения пор сохранится минимум на 1 месяц. Косметолог не удаляет милиумы Противопоказания: • нарушение целостности кожного покрова лица (раны, царапины, ссадины и т. д.) • обострение угревой сыпи и других воспалительных процессов кожи • обострение имеющегося кожного заболевания (псориаза, герпеса, нейродермита и др.) • повышенная температура, лихорадка, инфекционные заболевания • беременность • купероз или крупные родинки • ломкие, расширенные сосуды • астма, сердечно-сосудистые заболевания", "price": "2 500 ₽"}, {"title": "Механическая чистка лица", "desc": "Это наиболее эффективный метод чистки лица. Сначала кожу распаривают, чтобы открыть поры. Затем загрязнения удаляют с помощью специального инструмента — ложечки Уно, а также вручную. После процедуры на лицо наносят маску для восстановления водного баланса. Косметолог не убирает милинумы Противопоказания к чисткам лица : •нарушение целостности кожного покрова лица (раны, царапины , ссадины и т.д.) •обострение угревой сыпи и другие воспалительные процессы кожи •обострение имеющегося кожного заболевания (псориаза, герпеса, нейродермита и др.) •повышенная температура, лихорадка, инфекционные заболевания •беременность •купероз или крупные родинки •ломкие,расширенные сосуды •астма,сердечно-сосудистые заболевания", "price": "3 000 ₽"}, {"title": "Фитино-пировиноградный пилинг", "desc": "Оптимально сбалансированный комплекс фитиновой, пировиноградной, яблочной, молочной, янтарной кислот и биоактивных компонентов обладает выраженным отбеливающим, увлажняющим и лифтинговым действием. Подходит для кожи с проявлениями купероза 1–2 степени при проведении процедуры «тренинг сосудов»", "price": "3 500 ₽"}, {"title": "Азелаиново-салициловый пилинг", "desc": "Эффект: 1. Высококонцентрированный комплекс азелаиновой, миндальной, салициловой кислот и биоактивных компонентов воздействует на процессы возникновения себореи и акне, 2. Уменьшение шелушения, жирности, 3. Уменьшение появления воспалительных элементов акне и постакне.", "price": "3 300 ₽"}, {"title": "Консультация косметолога", "desc": "Бесплатно. Диагностика состояния кожи с учетом возраста и индивидуальных особенностей; определение типа кожи и выявление проблем (сухость, жирность, воспаления, признаки старения и т. д.); анализ текущего ухода: что работает, а что стоит заменить; ответы на все вопросы о процедурах, их эффективности и результатах. Почему стоит записаться: консультация абсолютно бесплатна — без скрытых платежей; экономия времени и денег: избежите ошибок в уходе и ненужных покупок; получите чёткий план действий для достижения желаемого результата; познакомьтесь с мастером и атмосферой салона лично", "price": "Цена по запросу"}]}]}, {"id": "depilation", "name": "Депиляция", "subgroups": [{"id": "all", "label": "Шугаринг и воск", "items": [{"title": "КОМПЛЕКС глубокое бикини+подмышки", "desc": "Депиляция сахаром или воском.", "price": "2 700 ₽"}, {"title": "КОМПЛЕКС глубокое бикини+подмышки+голени", "desc": "Депиляция сахаром или воском.", "price": "3 600 ₽"}, {"title": "КОМПЛЕКС глубокое бикини+подмышки+ноги полностью", "desc": "Депиляция сахаром или воском.", "price": "4 500 ₽"}, {"title": "Удаление волос на лице /1 зона", "desc": "Усики - 400р Подбородок/бакенбарды - 600р", "price": "500 ₽"}, {"title": "Глубокое бикини", "desc": "Депиляция сахаром", "price": "2 300 ₽"}, {"title": "Классическое бикини", "desc": "Депиляция сахаром или воском.", "price": "1 600 ₽"}, {"title": "Ноги полностью", "desc": "Депиляция сахаром или воском.", "price": "2 400 ₽"}, {"title": "Голени / бедра", "desc": "Депиляция сахаром или воском.", "price": "1 400 ₽"}, {"title": "Подмышечные впадины", "desc": "Депиляция сахаром или воском.", "price": "650 ₽"}, {"title": "Руки полностью", "desc": "Депиляция сахаром или воском.", "price": "1 400 ₽"}]}]}, {"id": "makeup", "name": "Макияж и укладки", "subgroups": [{"id": "all", "label": "Макияж и укладки", "items": [{"title": "Индивидуальный урок по макияжу", "desc": "Урок состоит из теории и практики. Включает в себя: разбор Вашей личной косметички и выполнение дневного (или вечернего) макияжа* *программу урока можно адаптировать под Ваши индивидуальные запросы. **все расходные материалы, кисти, косметика предоставляются на время обучения.", "price": "5 000 ₽"}, {"title": "Экспресс макияж", "desc": "Быстрый и лёгкий макияж, который включает в себя: тон, скульптор, хайлайтер, брови и губы! И всё это за 30-40 минут", "price": "3 000 ₽"}, {"title": "Дневной макияж", "desc": "Повседневный вариант, подчёркивающий природную и естественную красоту. Такой макияж выравнивает топ и текстуру кожи с помощью лёгких текстур , при этом не включает яркие акценты , такие как стрелки,яркие тени или яркая проработка губ. Основой образа служит здоровая, сияющая кожа, которая создаёт ощущение лёгкости и гармонии.", "price": "3 500 ₽"}, {"title": "Вечерний макияж", "desc": "Выразительный и эффектный образ, включающий стойкий топ и корректирующие средства. В нём используются глубокие насыщенные оттенки теней, графичные стрелки и акцент на губы. Для усиления эффекта возможно применение накладных ресниц (входят в стоимость)", "price": "4 500 ₽"}, {"title": "Экспресс образ", "desc": "", "price": "4 500 ₽"}, {"title": "Укладка с мытьем головы браш/диффузор", "desc": "Для придания объема волосам, создания красивых завитков и локонов с помощью диффузора и брашинга. Мытье головы входит в стоимость.", "price": "3 300 ₽"}, {"title": "Укладка без мытья головы", "desc": "Объем, струящиеся локоны и завитки или идеально прямые волосы: С применением горячих инструментов - мытье головы оплачивается дополнительно (800р)", "price": "2 800 ₽"}, {"title": "Причёска /без мытья", "desc": "Собранные волосы и сложные укладки с использованием стайлинговых средств/аксессуаров для волос. Выполняется на чистые волосы. Мытье головы при необходимости оплачивается дополнительно, стоимость 800р", "price": "3 800 ₽"}, {"title": "Мытьё головы и сушка по форме стрижки", "desc": "", "price": "2 200 ₽"}]}]}, {"id": "men", "name": "Мужские услуги", "subgroups": [{"id": "all", "label": "Мужской зал и уход", "items": [{"title": "Мужская стрижка", "desc": "", "price": "2 500 ₽"}, {"title": "Мужская коррекция бровей", "desc": "Услуга по удалению лишних волосков, которая делает взгляд более открытым и опрятным, сохраняя при этом естественную мужскую форму без четких линий и изгибов", "price": "1 200 ₽"}, {"title": "Удаление волос на лице /мужчины", "desc": "1 зона воском", "price": "600 ₽"}, {"title": "Мужской маникюр /специалист", "desc": "Гигиеническая обработка пальчиков (техники комбинированная, аппаратная или классическая) , опил формы ,полировка ногтевой пластины(по желанию) , масло, крем и массаж. Дополнительно можно сделать покрытие гель-лаком, а также японское глянцевание PShine.", "price": "2 100 ₽"}, {"title": "Мужской маникюр /ведущий специалист", "desc": "Гигиеническая обработка пальчиков (техники комбинированная, аппаратная или классическая) , опил формы ,полировка ногтевой пластины(по желанию) , масло, крем и массаж. Дополнительно можно сделать покрытие гель-лаком, а также японское глянцевание PShine, стоимость по прайсу.", "price": "2 300 ₽"}, {"title": "Мужской маникюр /топ-специалист", "desc": "Гигиеническая обработка пальчиков (техники комбинированная, аппаратная или классическая) , опил формы ,полировка ногтевой пластины(по желанию) , масло, крем и массаж. Дополнительно можно сделать покрытие гель-лаком, а также японское глянцевание PShine, стоимость по прайсу.", "price": "2 500 ₽"}, {"title": "Мужской атравматичный маникюр /специалист", "desc": "Без использования ножниц и аппарата. Обработка ногтевых пластин, боковых валиков и кутикулы специальными пилками разной абразивности Этот маникюр считается атравматичным, то есть максимально безопасным и щадящим. Во время работы мастер уделяет особое внимание обработке боковых валиков и кутикулы. При этом в отличие от европейского необрезного маникюра, кутикулу мастер не размягчает, а спиливает их сухими.", "price": "2 700 ₽"}, {"title": "Мужской пилочный маникюр /ведущий специалист", "desc": "Без использования ножниц и аппарата. Обработка ногтевых пластин, боковых валиков и кутикулы специальными пилками разной абразивности Этот маникюр считается атравматичным, то есть максимально безопасным и щадящим. Во время работы мастер уделяет особое внимание обработке боковых валиков и кутикулы. При этом в отличие от европейского необрезного маникюра, кутикулу мастер не размягчает, а спиливает их сухими.", "price": "3 000 ₽"}, {"title": "Мужской атравматичный пилочный маникюр /топ специалист", "desc": "Без использования ножниц и аппарата. Обработка ногтевых пластин, боковых валиков и кутикулы специальными пилками разной абразивности Этот маникюр считается атравматичным, то есть максимально безопасным и щадящим. Во время работы мастер уделяет особое внимание обработке боковых валиков и кутикулы. При этом в отличие от европейского необрезного маникюра, кутикулу мастер не размягчает, а спиливает их сухими.", "price": "3 300 ₽"}, {"title": "Мужской педикюр SMART /специалист", "desc": "Технология обработки стоп и и ногтей с помощью специального аппарата и абразивных дисков. Метод позволяет бережно удалить ороговевшую кожу, мозоли, натоптыши и трещины, а также добиться гладкой и шелковистой поверхности стоп., придать красоту ногтям Смарт-педикюр подходит практически всем, включая людей с сахарным диабетом, вросшими ногтями, чувствительной кожей, гипергидрозом, во время беременности и грудного вскармливания", "price": "3 500 ₽"}, {"title": "Мужской педикюр SMART /ведущий специалист", "desc": "Технология обработки стоп и и ногтей с помощью специального аппарата и абразивных дисков. Метод позволяет бережно удалить ороговевшую кожу, мозоли, натоптыши и трещины, а также добиться гладкой и шелковистой поверхности стоп., придать красоту ногтям Смарт-педикюр подходит практически всем, включая людей с сахарным диабетом, вросшими ногтями, чувствительной кожей, гипергидрозом, во время беременности и грудного вскармливания", "price": "4 000 ₽"}, {"title": "Мужской педикюр SMART /топ специалист", "desc": "Технология обработки стоп и и ногтей с помощью специального аппарата и абразивных дисков. Метод позволяет бережно удалить ороговевшую кожу, мозоли, натоптыши и трещины, а также добиться гладкой и шелковистой поверхности стоп., придать красоту ногтям Смарт-педикюр подходит практически всем, включая людей с сахарным диабетом, вросшими ногтями, чувствительной кожей, гипергидрозом, во время беременности и грудного вскармливания", "price": "4 300 ₽"}, {"title": "Мужской педикюр GOLDEN TRACE /специалист", "desc": "Препаратный педикюр, который осуществляется с использованием специальных составов. Основные составляющие этой косметики – мицеллы и фруктовые кислоты.Способствуют бережному и мягкому удалению огрубевшей кожи на стопе, борются с глубокими натоптышами и трещинками. В услугу входит препаратная обработка стоп и обработка пальцев , полировка ногтей, нанесение масла и профессионального крема для стоп + легкий массаж ног", "price": "4 000 ₽"}, {"title": "Мужской педикюр GOLDEN TRACE /ведущий специалист", "desc": "Препаратный педикюр, который осуществляется с использованием специальных составов. Основные составляющие этой косметики – мицеллы и фруктовые кислоты.Способствуют бережному и мягкому удалению огрубевшей кожи на стопе, борются с глубокими натоптышами и трещинками. В услугу входит препаратная обработка стоп и обработка пальцев , полировка ногтей, нанесение масла и профессионального крема для стоп + легкий массаж ног", "price": "4 200 ₽"}, {"title": "Мужской педикюр GOLDEN TRACE /топ специалист", "desc": "Препаратный педикюр, который осуществляется с использованием специальных составов. Основные составляющие этой косметики – мицеллы и фруктовые кислоты.Способствуют бережному и мягкому удалению огрубевшей кожи на стопе, борются с глубокими натоптышами и трещинками. В услугу входит препаратная обработка стоп и обработка пальцев , полировка ногтей, нанесение масла и профессионального крема для стоп + легкий массаж ног", "price": "4 600 ₽"}]}]}, {"id": "kids", "name": "Детям до 11 лет", "subgroups": [{"id": "all", "label": "Детские услуги", "items": [{"title": "Хочу как мама /маникюр,укладка, макияж для девочек до 11 лет", "desc": "День красоты для маленьких модниц. Подарите маленькой принцессе день красоты — как у мамы! Когда хочется почувствовать себя взрослой: мы создадим волшебный бьюти‑опыт в безопасной и весёлой атмосфере. Что входит: -легкий макияж -укладка -маникюр с лаком Подарите незабываемые эмоции и фото на память Пакет «День рождения как у принцессы» При заказе пакета на день рождения — бесплатная временная татуировка‑наклейка. Скидка 10% при записи группы от 3 девочек", "price": "4 500 ₽"}, {"title": "Стрижка детская", "desc": "с мытьём и укладкой по форме стрижки", "price": "2 000 ₽"}, {"title": "Ровный срез /дети до 11 лет", "desc": "Подравнивание кончиков без мытья. Это экспресс услуга освежения среза, при которой убирается от 1 до 5 см сухих или посечённых волос. Выполняется на сухие или слегка увлажненные пульверизатором волосы Важные условия для этой цены: Чистые волосы: Вы приходите в салон с уже вымытыми и высушенными дома волосами. Ровный срез: услуга подразумевает стрижку по одной прямой линии. Если требуется каскад, лесенка или оформление чёлки, это считается полноценной стрижкой.", "price": "1 100 ₽"}, {"title": "Макияж детский", "desc": "", "price": "2 000 ₽"}, {"title": "Укладка (локоны)", "desc": "без мытья волос", "price": "1 700 ₽"}, {"title": "Детская прическа", "desc": "без мытья волос", "price": "2 000 ₽"}, {"title": "Детский маникюр", "desc": "гигиеническая обработка пальчиков", "price": "1 400 ₽"}, {"title": "Детский маникюр + лак", "desc": "Гигиеническая обработка пальчиков и покрытие лаком", "price": "1 800 ₽"}, {"title": "Детский маникюр + гель-лак", "desc": "Гигиеническая обработка пальчиков + покрытие гель-лаком", "price": "2 100 ₽"}, {"title": "Детский педикюр", "desc": "Обработка пальчиков без покрытия", "price": "1 500 ₽"}, {"title": "Детский педикюр +лак", "desc": "", "price": "1 900 ₽"}, {"title": "Детский педикюр +гель лак", "desc": "", "price": "2 200 ₽"}, {"title": "Детский массаж /40 минут", "desc": "", "price": "2 100 ₽"}]}]}, {"id": "brides", "name": "Невесты", "subgroups": [{"id": "all", "label": "Свадебные образы", "items": [{"title": "Свадебный макияж", "desc": "", "price": "5 000 ₽"}, {"title": "Свадебная прическа", "desc": "Важная информация! Мытьё волос: - вечером перед сном вымыть и обязательно высушить (чтобы не оставалось некрасивых заломов) - не желательно мыть голову утром перед проведением услуги, т.к. волосы будут \"рассыпаться\"", "price": "4 000 ₽"}, {"title": "Свадебный образ", "desc": "Не просто причёска и макияж, а целостная художественная концепция, созданная специально для вас. Мы воплощаем мечту о безупречном облике в самый важный день, где каждая деталь продумана до мелочей и работает на единую эстетику.", "price": "7 000 ₽"}, {"title": "Пробный свадебный макияж", "desc": "", "price": "3 500 ₽"}, {"title": "Пробная свадебная прическа", "desc": "", "price": "3 000 ₽"}, {"title": "Пробный свадебный образ", "desc": "Репетиция позволяет: -убедиться, что причёска и макияж гармонично сочетаются с платьем и аксессуарами; -скорректировать детали, которые не понравились на пробном этапе; -привыкнуть к образу и чувствовать себя увереннее в день свадьбы; -подобрать оптимальные средства для укладки и фиксации, учитывая тип волос", "price": "2 500 – 5 000 ₽"}]}]}, {"id": "split", "name": "Сплит и выезд", "subgroups": [{"id": "all", "label": "4 руки, выезд и лист ожидания", "items": [{"title": "СЕРВИС В ЧЕТЫРЕ РУКИ /маникюр + педикюр", "desc": "Услуга оплачивается дополнительно 500 руб. Рекомендуем для записи записаться в «Лист ожидания» и в ближайшее время с Вами свяжется администратор.", "price": "500 ₽"}, {"title": "СЕРВИС В 4 РУКИ /маникюр+ресницы", "desc": "Оплачивается дополнительно 800 руб. Рекомендуем для записи записаться в «Лист ожидания» и в ближайшее время с Вами свяжется администратор.", "price": "800 ₽"}, {"title": "СЕРВИС В 4 РУКИ / укладка + макияж", "desc": "", "price": "Цена по запросу"}, {"title": "Ранний выход", "desc": "Выход с 8-00 оплачивается дополнительно 1500руб/ 1специалист Выход ранее 8-00 рассчитывается по индивидуальному запросу", "price": "1 500 – 3 000 ₽"}, {"title": "Выезд", "desc": "Рассчитывается индивидуально в зависимости от отдаленности Для уточнения информации с Вами свяжется администратор", "price": "2 000 – 3 000 ₽"}, {"title": "Лист ожидания", "desc": "Обратите внимание: включение в лист ожидания не гарантирует запись", "price": "Цена по запросу"}]}]}];
+
+    // Flatten for fast global search
+    const ALL_SERVICES = [];
+    CATALOG.forEach(cat => {
+      cat.subgroups.forEach(sg => {
+        sg.items.forEach(item => {
+          ALL_SERVICES.push({
+            catId: cat.id,
+            catName: cat.name,
+            subId: sg.id,
+            subLabel: sg.label,
+            hasMultipleSubs: cat.subgroups.length > 1,
+            title: item.title,
+            desc: item.desc,
+            price: item.price,
+            searchBlob: (item.title + " " + item.desc + " " + cat.name + " " + sg.label).toLowerCase()
+          });
+        });
+      });
+    });
+
+    let activeCatId = "hair";
+    let activeSubId = CATALOG.find(c => c.id === activeCatId).subgroups[0].id;
+    let searchQuery = "";
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function catTotalCount(cat) {
+      return cat.subgroups.reduce((sum, sg) => sum + sg.items.length, 0);
+    }
+
+    function renderQuickDirections() {
+      const wrap = document.getElementById("quickDirections");
+      const quickIds = ["hair", "haircare", "massage", "manicure", "pedicure", "brows", "lashes", "cosmetology", "depilation", "makeup", "men", "kids", "brides"];
+      wrap.innerHTML = quickIds.map(id => {
+        const cat = CATALOG.find(c => c.id === id);
+        if (!cat) return "";
+        return `<a href="#catalog" class="direction-tag" data-jump="${cat.id}">${escapeHtml(cat.name)}</a>`;
+      }).join("");
+
+      wrap.addEventListener("click", e => {
+        const link = e.target.closest("[data-jump]");
+        if (!link) return;
+        const id = link.getAttribute("data-jump");
+        selectCategory(id);
+      });
+    }
+
+    function renderWinter() {
+      const winterCat = CATALOG.find(c => c.id === "winter");
+      const grid = document.getElementById("winterGrid");
+      if (!winterCat) return;
+      grid.innerHTML = winterCat.subgroups[0].items.map(item => `
+        <article class="special-card">
+          <div>
+            <span class="special-badge">Зима в UNI</span>
+            <h3>${escapeHtml(item.title)}</h3>
+            ${item.desc ? `<p>${escapeHtml(item.desc.length > 180 ? item.desc.slice(0, 177) + "…" : item.desc)}</p>` : ""}
+          </div>
+          <div class="special-foot">
+            <span class="price-tag">${escapeHtml(item.price)}</span>
+            <a href="${SALON_CONFIG.bookingUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Записаться</a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderSplit() {
+      const splitCat = CATALOG.find(c => c.id === "split");
+      const grid = document.getElementById("splitGrid");
+      if (!splitCat) return;
+      grid.innerHTML = splitCat.subgroups[0].items.map(item => `
+        <article class="split-card">
+          <div>
+            <h3>${escapeHtml(item.title)}</h3>
+            ${item.desc ? `<p style="margin-top:8px;">${escapeHtml(item.desc)}</p>` : ""}
+          </div>
+          <div class="special-foot" style="margin-top: 8px;">
+            <span class="price-tag" style="font-size: 16px;">${escapeHtml(item.price)}</span>
+            <a href="${SALON_CONFIG.bookingUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Оставить заявку</a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderCatTabs() {
+      const tabs = document.getElementById("catTabs");
+      tabs.innerHTML = CATALOG.map(cat => {
+        const isActive = !searchQuery && cat.id === activeCatId;
+        return `
+          <button type="button" role="tab" aria-selected="${isActive}" class="cat-tab ${isActive ? "active" : ""}" data-cat="${cat.id}">
+            <span>${escapeHtml(cat.name)}</span>
+            <span class="cnt">${catTotalCount(cat)}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderSubTabs() {
+      const subWrap = document.getElementById("subTabs");
+      if (searchQuery) {
+        subWrap.style.display = "none";
+        return;
+      }
+      const cat = CATALOG.find(c => c.id === activeCatId);
+      if (!cat || cat.subgroups.length <= 1) {
+        subWrap.style.display = "none";
+        return;
+      }
+      subWrap.style.display = "flex";
+      subWrap.innerHTML = `<span class="sub-tabs-label">Категория мастера:</span>` + cat.subgroups.map(sg => `
+        <button type="button" class="sub-tab ${sg.id === activeSubId ? "active" : ""}" data-sub="${sg.id}">
+          ${escapeHtml(sg.label)} (${sg.items.length})
+        </button>
+      `).join("");
+    }
+
+    function renderServices() {
+      const list = document.getElementById("serviceList");
+      const counter = document.getElementById("catalogCounter");
+
+      let itemsToShow = [];
+      let showCatBadge = false;
+
+      if (searchQuery) {
+        const q = searchQuery.toLowerCase();
+        itemsToShow = ALL_SERVICES.filter(s => s.searchBlob.includes(q));
+        showCatBadge = true;
+        counter.innerHTML = `Найдено: <strong>${itemsToShow.length}</strong> из ${ALL_SERVICES.length} услуг`;
+      } else {
+        const cat = CATALOG.find(c => c.id === activeCatId);
+        const sg = cat.subgroups.find(s => s.id === activeSubId) || cat.subgroups[0];
+        itemsToShow = sg.items.map(item => ({
+          ...item,
+          catName: cat.name,
+          subLabel: sg.label,
+          hasMultipleSubs: cat.subgroups.length > 1
+        }));
+        const label = cat.subgroups.length > 1 ? `${cat.name} · ${sg.label}` : cat.name;
+        counter.innerHTML = `${escapeHtml(label)}: <strong>${itemsToShow.length}</strong> услуг · Всего в прайсе ${ALL_SERVICES.length}`;
+      }
+
+      if (!itemsToShow.length) {
+        list.innerHTML = `
+          <div class="empty-state">
+            <p style="margin:0 0 12px; font-size:16px; color:var(--ink); font-weight:600;">По запросу «${escapeHtml(searchQuery)}» ничего не найдено</p>
+            <p style="margin:0 0 18px;">Попробуйте другое слово — например, <em>стрижка</em>, <em>массаж</em>, <em>Davines</em>, <em>маникюр</em> или <em>SMART</em>.</p>
+            <button type="button" class="btn btn-outline btn-sm" id="resetSearchBtn">Сбросить поиск</button>
+          </div>
+        `;
+        const resetBtn = document.getElementById("resetSearchBtn");
+        if (resetBtn) {
+          resetBtn.addEventListener("click", () => {
+            document.getElementById("serviceSearch").value = "";
+            searchQuery = "";
+            document.getElementById("searchClear").classList.remove("visible");
+            updateCatalogUI();
+          });
+        }
+        return;
+      }
+
+      list.innerHTML = itemsToShow.map((item, idx) => {
+        const isLong = item.desc && item.desc.length > 145;
+        const isReq = item.price === "Цена по запросу";
+        const badgeText = showCatBadge
+          ? (item.hasMultipleSubs ? `${item.catName} · ${item.subLabel}` : item.catName)
+          : "";
+
+        return `
+          <div class="service-row">
+            <div>
+              ${badgeText ? `<div class="service-meta-badge">${escapeHtml(badgeText)}</div>` : ""}
+              <h3 class="service-title">${escapeHtml(item.title)}</h3>
+              ${item.desc ? `
+                <div class="service-desc-wrap">
+                  <p class="service-desc ${isLong ? "clamped" : ""}" id="desc-${idx}">${escapeHtml(item.desc)}</p>
+                  ${isLong ? `<button type="button" class="desc-toggle" data-target="desc-${idx}">Подробнее</button>` : ""}
+                </div>
+              ` : ""}
+            </div>
+            <div class="service-right">
+              <span class="service-price ${isReq ? "on-request" : ""}">${escapeHtml(item.price)}</span>
+              <a href="${SALON_CONFIG.bookingUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Записаться</a>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateCatalogUI() {
+      renderCatTabs();
+      renderSubTabs();
+      renderServices();
+    }
+
+    function selectCategory(catId) {
+      const cat = CATALOG.find(c => c.id === catId);
+      if (!cat) return;
+      activeCatId = cat.id;
+      activeSubId = cat.subgroups[0].id;
+      if (searchQuery) {
+        searchQuery = "";
+        document.getElementById("serviceSearch").value = "";
+        document.getElementById("searchClear").classList.remove("visible");
+      }
+      updateCatalogUI();
+    }
+
+    // Event Listeners
+    document.getElementById("catTabs").addEventListener("click", e => {
+      const btn = e.target.closest("[data-cat]");
+      if (!btn) return;
+      selectCategory(btn.getAttribute("data-cat"));
+    });
+
+    document.getElementById("subTabs").addEventListener("click", e => {
+      const btn = e.target.closest("[data-sub]");
+      if (!btn) return;
+      activeSubId = btn.getAttribute("data-sub");
+      renderSubTabs();
+      renderServices();
+    });
+
+    document.getElementById("serviceList").addEventListener("click", e => {
+      const toggle = e.target.closest(".desc-toggle");
+      if (!toggle) return;
+      const target = document.getElementById(toggle.getAttribute("data-target"));
+      if (!target) return;
+      const expanded = !target.classList.contains("clamped");
+      target.classList.toggle("clamped", expanded);
+      toggle.textContent = expanded ? "Подробнее" : "Свернуть";
+    });
+
+    const searchInput = document.getElementById("serviceSearch");
+    const searchClear = document.getElementById("searchClear");
+    searchInput.addEventListener("input", () => {
+      searchQuery = searchInput.value.trim();
+      searchClear.classList.toggle("visible", searchQuery.length > 0);
+      updateCatalogUI();
+    });
+
+    searchClear.addEventListener("click", () => {
+      searchInput.value = "";
+      searchQuery = "";
+      searchClear.classList.remove("visible");
+      searchInput.focus();
+      updateCatalogUI();
+    });
+
+    // Init
+    renderQuickDirections();
+    renderWinter();
+    renderSplit();
+    updateCatalogUI();
+  </script>
+</body>
+</html>
